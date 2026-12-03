@@ -100,10 +100,15 @@ jobs:
         id: before
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
+      - name: Setup Node for semantic-release
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "26.13.0"
+
       - name: Publish, tag, changelog, and GitHub release
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: pnpm exec semantic-release
+        run: node node_modules/semantic-release/bin/semantic-release.js
 
       - name: Detect a published release
         id: released
