@@ -8,7 +8,19 @@ The workflow verifies and packs the package on Node 24. The publish step
 runs semantic-release on Node 26.13 or later. Running `pnpm release:dry`
 locally also requires Node 26.13 or later.
 
-Dependabot checks npm and GitHub Actions weekly while the repository awaits enrollment in the shared Renovate runner. Once its installation and first scheduled run are verified, set both Dependabot pull request limits to zero to match the other packages.
+## Dependency updates
+
+The shared Pin Courier runner scans npm and GitHub Actions for version updates.
+Dependabot alerts and security update pull requests are enabled. Both
+Dependabot version-update pull request limits are zero.
+
+Run a dedicated scan from the Pin Courier repository and check that the
+`module-catalog / renovate` job completes successfully.
+
+```sh
+gh workflow run renovate.yml --repo JFusco/renovate-config --ref main \
+  -f module_catalog_only=true
+```
 
 ## Replay a release notification
 

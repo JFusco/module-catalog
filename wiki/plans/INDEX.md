@@ -6,4 +6,5 @@ Executed-plan bodies are archived beside this file. Every historical candidate r
 | --- | --- | --- | --- | --- |
 | 2026-12-03 | [Establish the shared module catalog](./2026-12-03-establish-the-shared-module-catalog-adc00f077f.md) | implemented | catalog/modules.json, test/catalog.test.mjs and scripts/verify-packed-consumer.mjs | module-identities <!-- plan:adc00f077ff0ee013588ea9b087e5119955b80bff56bbc65a8a02825f0ec1b35 --> |
 | 2026-12-03 | [Replay existing Module Catalog releases](./2026-12-03-replay-existing-module-catalog-releases-126e9adfba.md) | implemented | https://github.com/JFusco/module-catalog/issues/12; test/published-release.test.mjs | release-operations <!-- plan:126e9adfba9aaa50699855575a40340ce4501f1532af88d271b1d7d365eeb460 --> |
+| 2026-12-03 | [Move version updates to Pin Courier](./2026-12-03-move-version-updates-to-pin-courier-97f04e3b22.md) | implemented | https://github.com/JFusco/renovate-config/actions/runs/47175788453; .github/dependabot.yml | release-operations <!-- plan:97f04e3b22671b837d957975be1286e8c5548eeedcb9b0bc84a3149cc0740a98 --> |
 <!-- wiki-plan-rows -->
