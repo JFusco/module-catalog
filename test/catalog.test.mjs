@@ -37,3 +37,17 @@ test('researched module behaviors have distinct keys, a practical check and a pr
   assert.deepEqual(locator.capabilities, ['location-query', 'location-results']);
   assert.ok(catalog.aliases.find((row) => row.alias === 'Store locator').families.includes(locator.family));
 });
+
+test('the public catalog matches its exported JSON Schema', async () => {
+  const { default: Ajv } = await import('ajv/dist/2020.js');
+  const { default: schema } = await import('../schemas/catalog.schema.json', { with: { type: 'json' } });
+  const validate = new Ajv({ strict: true }).compile(schema);
+  assert.ok(validate(catalog), JSON.stringify(validate.errors));
+});
+
+test('release notifications use the shared package event', async () => {
+  const { releasePayload } = await import('../scripts/notify-pin-courier.cjs');
+  const event = releasePayload({publisher: 'JFusco/module-catalog', name: 'module-catalog', version: '1.0.0', revision: 'fixture'});
+  assert.equal(event.event_type, 'package-released');
+  assert.equal(event.client_payload.package, 'module-catalog');
+});

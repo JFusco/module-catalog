@@ -1,12 +1,80 @@
 {
-  "name": "@jfusco/module-catalog",
+  "name": "module-catalog",
   "version": "1.0.0",
-  "description": "Module names, ownership roles and rendering requirements",
-  "private": true,
+  "description": "Shared component and module names, ownership rules and rendering requirements for CMS site builders.",
   "type": "module",
-  "exports": { ".": "./catalog/modules.json" },
-  "files": ["catalog/modules.json", "README.md"],
-  "scripts": { "test": "node --test" },
-  "engines": { "node": ">=22" },
-  "repository": "github:JFusco/module-catalog"
+  "private": false,
+  "license": "MIT",
+  "author": "Joe Fusco",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JFusco/module-catalog.git"
+  },
+  "homepage": "https://github.com/JFusco/module-catalog#readme",
+  "bugs": {
+    "url": "https://github.com/JFusco/module-catalog/issues"
+  },
+  "packageManager": "pnpm@11.29.0",
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "bin": {
+    "module-catalog": "bin/module-catalog.mjs"
+  },
+  "exports": {
+    ".": "./lib/index.mjs",
+    "./catalog": "./catalog/modules.json",
+    "./schema": "./schemas/catalog.schema.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "catalog",
+    "schemas",
+    "LICENSE",
+    "README.md",
+    "OPERATING.md"
+  ],
+  "keywords": [
+    "cms",
+    "components",
+    "vocabulary",
+    "rendering"
+  ],
+  "scripts": {
+    "prepare": "husky",
+    "test:packed": "node scripts/verify-packed-consumer.mjs",
+    "lint:commit": "commitlint --config commitlint.config.cjs",
+    "lint:pr": "node scripts/validate_pr_body.cjs",
+    "release:dry": "semantic-release --dry-run",
+    "release:preflight": "node scripts/check-release-commit.cjs",
+    "release:preflight:selftest": "node scripts/check-release-commit.selftest.cjs",
+    "wiki:check": "node scripts/wiki/check.cjs",
+    "graph:build": "node scripts/wiki/build-graph.cjs",
+    "graph:check": "node scripts/wiki/build-graph.cjs --check",
+    "validate": "node bin/module-catalog.mjs validate",
+    "test": "node --test test/*.test.mjs",
+    "prepack": "npm run validate",
+    "verify:ci": "pnpm release:preflight && pnpm release:preflight:selftest && pnpm validate && pnpm test && pnpm wiki:check && pnpm test:packed"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.2.4",
+    "@commitlint/config-conventional": "21.2.4",
+    "@semantic-release/changelog": "6.0.3",
+    "@semantic-release/commit-analyzer": "13.0.1",
+    "@semantic-release/git": "10.0.1",
+    "@semantic-release/github": "12.0.11",
+    "@semantic-release/npm": "13.2.0",
+    "conventional-changelog-conventionalcommits": "10.4.1",
+    "husky": "9.1.7",
+    "semantic-release": "25.0.9"
+  },
+  "dependencies": {
+    "ajv": "8.20.0"
+  }
 }
