@@ -1,0 +1,26 @@
+# Release 1.0.0
+
+## Summary
+
+This release contains 0 breaking changes, 3 features, 2 fixes, and 3 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **catalog:** add six sourced module families and rendering requirements (`065035f`)
+- **catalog:** preserve the general module vocabulary and alias contracts (`eaa85d5`)
+- **package:** establish shared catalog publishing and wiki (`bf447a7`)
+
+## Fixes
+
+- **catalog:** validate the distributed data against its schema (`01347b7`)
+- **release:** dispatch the shared package publication event (`c9c2ab7`)
+
+## Other changes
+
+- **deps:** enable weekly updates during runner enrollment (`d843300`)
+- **graphify:** initialize the maintained code map (`a991c95`)
+- **graphify:** refresh the package code map (`d9c941e`)
