@@ -29,8 +29,15 @@
       "label": "Shared catalog foundation",
       "type": "journal",
       "aliases": [],
-      "githubRefs": [],
-      "bytes": 338,
+      "githubRefs": [
+        {
+          "repository": "jfusco/module-catalog",
+          "kind": "issue",
+          "number": 1,
+          "url": "https://github.com/jfusco/module-catalog/issues/1"
+        }
+      ],
+      "bytes": 459,
       "degree": 2,
       "x": -0.5,
       "y": 0.866025,
