@@ -1,9 +1,9 @@
 ---
 name: graphify
-description: Trace relationships in the maintained Accessibility Standards code map.
+description: Trace relationships in the maintained Module Catalog code map.
 ---
 
-# Accessibility Standards code map
+# Module Catalog code map
 
 Use Graphify 0.9.105 from the repository root. The mapped directories are bin/, lib/, scripts/.
 Open `graphify-out/graph.html` to browse the map or use `graphify query`,
