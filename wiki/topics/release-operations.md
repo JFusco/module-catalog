@@ -9,6 +9,13 @@ permissions.
 Use the [replay instructions](../../OPERATING.md#replay-a-release-notification)
 for the workflow inputs and delivery checks.
 
+## Wiki reconciliation
+
+Merge-triggered, manual, and scheduled wiki updates share one review PR. The
+writer rebuilds the generated graph from the default branch and reconciles
+pending journals together so proposals do not conflict over shared output.
+See [wiki mechanics](../MECHANICS.md) for replay and recovery behavior.
+
 ## Dependency updates
 
 Pin Courier runs npm and GitHub Actions version scans for this repository.

@@ -93,6 +93,7 @@ function parseArgs(argv) {
     if (argv[i] === "--repo") args.repo = argv[++i];
     else if (argv[i] === "--wiki") args.wiki = argv[++i];
     else if (argv[i] === "--state-map") args.stateMap = argv[++i];
+    else if (argv[i] === "--strict") args.strict = true;
     else throw new Error(`unknown argument: ${argv[i]}`);
   }
   return args;
@@ -109,6 +110,7 @@ function main() {
     }
     const result = refresh(path.join(wiki, "topics"), lookup, root);
     for (const warning of result.warnings) console.warn(`warning: issue-state lookup failed for ${warning}; citation left unchanged`);
+    if (args.strict && result.warnings.length) return 2;
     console.log(`PASS issue-state refresh: ${result.changes.length} topic(s) changed`);
     return 0;
   } catch (error) {
