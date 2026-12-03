@@ -1,7 +1,7 @@
-# Graph Report - module-catalog-12-replay  (2026-12-03)
+# Graph Report - module-catalog  (2026-12-03)
 
 ## Corpus Check
-- 39 files · ~17,854 words
+- 39 files · ~17,868 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `713adbc3`
+- Built from commit: `f69d0734`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
