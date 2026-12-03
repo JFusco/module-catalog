@@ -3,19 +3,58 @@ name: Release
 on:
   push:
     branches: [main]
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Publish a release or replay an existing release notification
+        type: choice
+        options:
+          - publish
+          - notify
+        default: publish
+      release_tag:
+        description: Existing release tag for notify mode (for example, v1.0.0)
+        type: string
+        default: ""
 
 permissions:
-  contents: write
-  id-token: write
-
-concurrency:
-  group: module-catalog-release
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  release:
+  invalid-dispatch:
+    name: Validate release dispatch
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      (inputs.mode != 'publish' || inputs.release_tag != '')
     runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Reject invalid release inputs
+        if: inputs.mode != 'notify'
+        run: |
+          echo '::error::Select notify to replay an existing release tag. Leave the tag blank in publish mode.'
+          exit 1
+
+      - name: Require main for notification replay
+        if: inputs.mode == 'notify'
+        run: |
+          # GitHub Actions expression comparisons ignore case.
+          if [ "$GITHUB_REF" != 'refs/heads/main' ]; then
+            echo '::error::Run notification replay from main.'
+            exit 1
+          fi
+
+  release:
+    if: >-
+      github.event_name == 'push' ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'publish' && inputs.release_tag == '')
+    concurrency:
+      group: module-catalog-release
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -109,3 +148,50 @@ jobs:
           TOKEN_OUTCOME: ${{ steps.courier.outcome }}
           NOTIFY_OUTCOME: ${{ steps.notify.outcome }}
         run: node scripts/release-notification-summary.cjs
+
+  notify:
+    needs: invalid-dispatch
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.mode == 'notify' &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout the release workflow source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.14.0"
+
+      - name: Verify the published release
+        id: published
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: node scripts/resolve-published-release.cjs
+
+      - name: Check out the verified release revision
+        env:
+          RELEASE_REVISION: ${{ steps.published.outputs.revision }}
+        run: git worktree add --detach "$RUNNER_TEMP/module-catalog-release" "$RELEASE_REVISION"
+
+      - name: Mint Pin Courier token
+        id: courier
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.RENOVATE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RENOVATE_APP_PRIVATE_KEY }}
+          owner: JFusco
+          repositories: renovate-config
+          permission-contents: write
+
+      - name: Replay the Pin Courier notification
+        env:
+          GH_TOKEN: ${{ steps.courier.outputs.token }}
+        working-directory: ${{ runner.temp }}/module-catalog-release
+        run: node "$GITHUB_WORKSPACE/scripts/notify-pin-courier.cjs"

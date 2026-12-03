@@ -2,13 +2,13 @@
   "version": 1,
   "wikiRoot": "wiki",
   "counts": {
-    "nodes": 6,
-    "edges": 7,
+    "nodes": 9,
+    "edges": 12,
     "byType": {
       "index": 3,
-      "journal": 1,
-      "plan": 1,
-      "topic": 1
+      "journal": 2,
+      "plan": 2,
+      "topic": 2
     }
   },
   "nodes": [
@@ -18,8 +18,8 @@
       "type": "index",
       "aliases": [],
       "githubRefs": [],
-      "bytes": 1361,
-      "degree": 2,
+      "bytes": 1457,
+      "degree": 3,
       "x": 1,
       "y": 0,
       "size": 12
@@ -39,6 +39,25 @@
       ],
       "bytes": 459,
       "degree": 2,
+      "x": 0.173648,
+      "y": 0.984808,
+      "size": 8
+    },
+    {
+      "id": "wiki/journal/2026-12-03-replay-release-notifications.md",
+      "label": "Replay an existing release notification",
+      "type": "journal",
+      "aliases": [],
+      "githubRefs": [
+        {
+          "repository": "jfusco/module-catalog",
+          "kind": "issue",
+          "number": 12,
+          "url": "https://github.com/jfusco/module-catalog/issues/12"
+        }
+      ],
+      "bytes": 1100,
+      "degree": 2,
       "x": -0.5,
       "y": 0.866025,
       "size": 8
@@ -51,8 +70,8 @@
       "githubRefs": [],
       "bytes": 3394,
       "degree": 2,
-      "x": 0.5,
-      "y": 0.866025,
+      "x": 0.766044,
+      "y": 0.642788,
       "size": 12
     },
     {
@@ -63,8 +82,27 @@
       "githubRefs": [],
       "bytes": 625,
       "degree": 3,
-      "x": -1,
-      "y": 0,
+      "x": -0.939693,
+      "y": 0.34202,
+      "size": 8
+    },
+    {
+      "id": "wiki/plans/2026-12-03-replay-existing-module-catalog-releases-126e9adfba.md",
+      "label": "Replay existing Module Catalog releases",
+      "type": "plan",
+      "aliases": [],
+      "githubRefs": [
+        {
+          "repository": "jfusco/module-catalog",
+          "kind": "issue",
+          "number": 12,
+          "url": "https://github.com/jfusco/module-catalog/issues/12"
+        }
+      ],
+      "bytes": 683,
+      "degree": 3,
+      "x": -0.939693,
+      "y": -0.34202,
       "size": 8
     },
     {
@@ -72,9 +110,16 @@
       "label": "Plan ledger",
       "type": "index",
       "aliases": [],
-      "githubRefs": [],
-      "bytes": 631,
-      "degree": 3,
+      "githubRefs": [
+        {
+          "repository": "jfusco/module-catalog",
+          "kind": "issue",
+          "number": 12,
+          "url": "https://github.com/jfusco/module-catalog/issues/12"
+        }
+      ],
+      "bytes": 958,
+      "degree": 4,
       "x": -0.5,
       "y": -0.866025,
       "size": 12
@@ -87,8 +132,20 @@
       "githubRefs": [],
       "bytes": 687,
       "degree": 2,
-      "x": 0.5,
-      "y": -0.866025,
+      "x": 0.173648,
+      "y": -0.984808,
+      "size": 8
+    },
+    {
+      "id": "wiki/topics/release-operations.md",
+      "label": "Release operations",
+      "type": "topic",
+      "aliases": [],
+      "githubRefs": [],
+      "bytes": 469,
+      "degree": 3,
+      "x": 0.766044,
+      "y": -0.642788,
       "size": 8
     }
   ],
@@ -108,11 +165,32 @@
       "relation": "link"
     },
     {
+      "id": "564b748d7fd60e16",
+      "source": "wiki/plans/INDEX.md",
+      "target": "wiki/plans/2026-12-03-replay-existing-module-catalog-releases-126e9adfba.md",
+      "type": "link",
+      "relation": "link"
+    },
+    {
       "id": "6054eb89bc06ebe2",
       "source": "wiki/INDEX.md",
       "target": "wiki/plans/INDEX.md",
       "type": "link",
       "relation": "link"
+    },
+    {
+      "id": "6fc14593aaa5f44c",
+      "source": "wiki/INDEX.md",
+      "target": "wiki/topics/release-operations.md",
+      "type": "link",
+      "relation": "link"
+    },
+    {
+      "id": "6fe50ac15c0bf928",
+      "source": "wiki/plans/2026-12-03-replay-existing-module-catalog-releases-126e9adfba.md",
+      "target": "wiki/topics/release-operations.md",
+      "type": "topic",
+      "relation": "topic"
     },
     {
       "id": "af850ee19386c767",
@@ -122,9 +200,23 @@
       "relation": "topic"
     },
     {
+      "id": "b6a1dc26734df217",
+      "source": "wiki/journal/2026-12-03-replay-release-notifications.md",
+      "target": "wiki/plans/2026-12-03-replay-existing-module-catalog-releases-126e9adfba.md",
+      "type": "plan",
+      "relation": "plan"
+    },
+    {
       "id": "d4bc9ce09ae8d134",
       "source": "wiki/journal/2026-12-02-module-catalog.md",
       "target": "wiki/topics/module-identities.md",
+      "type": "topic",
+      "relation": "topic"
+    },
+    {
+      "id": "e1d3af7c217c3ac3",
+      "source": "wiki/journal/2026-12-03-replay-release-notifications.md",
+      "target": "wiki/topics/release-operations.md",
       "type": "topic",
       "relation": "topic"
     },
