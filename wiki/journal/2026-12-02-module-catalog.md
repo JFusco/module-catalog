@@ -1,6 +1,8 @@
 ---
 topics: [module-identities]
 plans: [2026-12-03-establish-the-shared-module-catalog-adc00f077f.md]
+issue: 'https://github.com/jfusco/module-catalog/issues/1'
+issues: ['https://github.com/jfusco/module-catalog/issues/1']
 ---
 
 # Shared catalog foundation
