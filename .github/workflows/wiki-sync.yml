@@ -58,7 +58,7 @@ jobs:
           fi
           echo "base=$base" >> "$GITHUB_OUTPUT"
       - name: Checkout merged base
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: refs/heads/${{ steps.context.outputs.base }}
           fetch-depth: 0
