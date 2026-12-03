@@ -2,12 +2,12 @@
   "version": 1,
   "wikiRoot": "wiki",
   "counts": {
-    "nodes": 17,
-    "edges": 16,
+    "nodes": 19,
+    "edges": 20,
     "byType": {
       "index": 3,
-      "journal": 9,
-      "plan": 3,
+      "journal": 10,
+      "plan": 4,
       "topic": 2
     }
   },
@@ -39,8 +39,8 @@
       ],
       "bytes": 459,
       "degree": 2,
-      "x": 0.739009,
-      "y": 0.673696,
+      "x": 0.789141,
+      "y": 0.614213,
       "size": 8
     },
     {
@@ -58,8 +58,8 @@
       ],
       "bytes": 833,
       "degree": 2,
-      "x": 0.445738,
-      "y": 0.895163,
+      "x": 0.546948,
+      "y": 0.837166,
       "size": 8
     },
     {
@@ -77,8 +77,8 @@
       ],
       "bytes": 433,
       "degree": 0,
-      "x": 0.092268,
-      "y": 0.995734,
+      "x": 0.245485,
+      "y": 0.9694,
       "size": 8
     },
     {
@@ -96,8 +96,8 @@
       ],
       "bytes": 448,
       "degree": 0,
-      "x": -0.273663,
-      "y": 0.961826,
+      "x": -0.082579,
+      "y": 0.996584,
       "size": 8
     },
     {
@@ -115,8 +115,8 @@
       ],
       "bytes": 438,
       "degree": 0,
-      "x": -0.602635,
-      "y": 0.798017,
+      "x": -0.401695,
+      "y": 0.915773,
       "size": 8
     },
     {
@@ -134,8 +134,8 @@
       ],
       "bytes": 428,
       "degree": 0,
-      "x": -0.850217,
-      "y": 0.526432,
+      "x": -0.677282,
+      "y": 0.735724,
       "size": 8
     },
     {
@@ -153,8 +153,8 @@
       ],
       "bytes": 614,
       "degree": 0,
-      "x": -0.982973,
-      "y": 0.18375,
+      "x": -0.879474,
+      "y": 0.475947,
       "size": 8
     },
     {
@@ -172,8 +172,8 @@
       ],
       "bytes": 438,
       "degree": 0,
-      "x": -0.982973,
-      "y": -0.18375,
+      "x": -0.986361,
+      "y": 0.164595,
       "size": 8
     },
     {
@@ -191,8 +191,27 @@
       ],
       "bytes": 1100,
       "degree": 2,
-      "x": -0.850217,
-      "y": -0.526432,
+      "x": -0.986361,
+      "y": -0.164595,
+      "size": 8
+    },
+    {
+      "id": "wiki/journal/2026-12-03-serialize-wiki-reconciliation.md",
+      "label": "Serialize wiki reconciliation",
+      "type": "journal",
+      "aliases": [],
+      "githubRefs": [
+        {
+          "repository": "jfusco/module-catalog",
+          "kind": "issue",
+          "number": 25,
+          "url": "https://github.com/jfusco/module-catalog/issues/25"
+        }
+      ],
+      "bytes": 480,
+      "degree": 1,
+      "x": -0.879474,
+      "y": -0.475947,
       "size": 8
     },
     {
@@ -201,10 +220,10 @@
       "type": "index",
       "aliases": [],
       "githubRefs": [],
-      "bytes": 3394,
-      "degree": 2,
-      "x": 0.932472,
-      "y": 0.361242,
+      "bytes": 3440,
+      "degree": 3,
+      "x": 0.945817,
+      "y": 0.324699,
       "size": 12
     },
     {
@@ -215,8 +234,8 @@
       "githubRefs": [],
       "bytes": 625,
       "degree": 3,
-      "x": -0.602635,
-      "y": -0.798017,
+      "x": -0.677282,
+      "y": -0.735724,
       "size": 8
     },
     {
@@ -234,8 +253,20 @@
       ],
       "bytes": 987,
       "degree": 3,
-      "x": -0.273663,
-      "y": -0.961826,
+      "x": -0.401695,
+      "y": -0.915773,
+      "size": 8
+    },
+    {
+      "id": "wiki/plans/2026-12-03-prevent-conflicting-wiki-reconciliation-prs-f5530fe0be.md",
+      "label": "Prevent conflicting wiki reconciliation PRs",
+      "type": "plan",
+      "aliases": [],
+      "githubRefs": [],
+      "bytes": 760,
+      "degree": 2,
+      "x": -0.082579,
+      "y": -0.996584,
       "size": 8
     },
     {
@@ -253,8 +284,8 @@
       ],
       "bytes": 683,
       "degree": 3,
-      "x": 0.092268,
-      "y": -0.995734,
+      "x": 0.245485,
+      "y": -0.9694,
       "size": 8
     },
     {
@@ -270,10 +301,10 @@
           "url": "https://github.com/jfusco/module-catalog/issues/12"
         }
       ],
-      "bytes": 1284,
-      "degree": 5,
-      "x": 0.445738,
-      "y": -0.895163,
+      "bytes": 1596,
+      "degree": 6,
+      "x": 0.546948,
+      "y": -0.837166,
       "size": 12
     },
     {
@@ -284,8 +315,8 @@
       "githubRefs": [],
       "bytes": 687,
       "degree": 2,
-      "x": 0.739009,
-      "y": -0.673696,
+      "x": 0.789141,
+      "y": -0.614213,
       "size": 8
     },
     {
@@ -294,10 +325,10 @@
       "type": "topic",
       "aliases": [],
       "githubRefs": [],
-      "bytes": 813,
-      "degree": 5,
-      "x": 0.932472,
-      "y": -0.361242,
+      "bytes": 1137,
+      "degree": 8,
+      "x": 0.945817,
+      "y": -0.324699,
       "size": 8
     }
   ],
@@ -317,11 +348,25 @@
       "relation": "link"
     },
     {
+      "id": "0fecf949564b5928",
+      "source": "wiki/journal/2026-12-03-serialize-wiki-reconciliation.md",
+      "target": "wiki/topics/release-operations.md",
+      "type": "topic",
+      "relation": "topic"
+    },
+    {
       "id": "1c9d4c07095650b5",
       "source": "wiki/plans/2026-12-03-move-version-updates-to-pin-courier-97f04e3b22.md",
       "target": "wiki/topics/release-operations.md",
       "type": "topic",
       "relation": "topic"
+    },
+    {
+      "id": "1f897f0dbd427dd8",
+      "source": "wiki/plans/INDEX.md",
+      "target": "wiki/plans/2026-12-03-prevent-conflicting-wiki-reconciliation-prs-f5530fe0be.md",
+      "type": "link",
+      "relation": "link"
     },
     {
       "id": "355b085344694472",
@@ -334,6 +379,13 @@
       "id": "564b748d7fd60e16",
       "source": "wiki/plans/INDEX.md",
       "target": "wiki/plans/2026-12-03-replay-existing-module-catalog-releases-126e9adfba.md",
+      "type": "link",
+      "relation": "link"
+    },
+    {
+      "id": "5acd659e6a2771d5",
+      "source": "wiki/topics/release-operations.md",
+      "target": "wiki/MECHANICS.md",
       "type": "link",
       "relation": "link"
     },
@@ -354,6 +406,13 @@
     {
       "id": "6fe50ac15c0bf928",
       "source": "wiki/plans/2026-12-03-replay-existing-module-catalog-releases-126e9adfba.md",
+      "target": "wiki/topics/release-operations.md",
+      "type": "topic",
+      "relation": "topic"
+    },
+    {
+      "id": "8a98dc6b3b1390ac",
+      "source": "wiki/plans/2026-12-03-prevent-conflicting-wiki-reconciliation-prs-f5530fe0be.md",
       "target": "wiki/topics/release-operations.md",
       "type": "topic",
       "relation": "topic"
