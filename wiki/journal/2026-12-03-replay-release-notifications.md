@@ -1,8 +1,8 @@
 ---
 topics: [release-operations]
 plans: [2026-12-03-replay-existing-module-catalog-releases-126e9adfba.md]
-issue: 'https://github.com/JFusco/module-catalog/issues/12'
-issues: ['https://github.com/JFusco/module-catalog/issues/12']
+issue: 'https://github.com/jfusco/module-catalog/issues/12'
+issues: ['https://github.com/jfusco/module-catalog/issues/12']
 ---
 
 # Replay an existing release notification
