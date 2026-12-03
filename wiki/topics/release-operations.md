@@ -8,3 +8,10 @@ permissions.
 
 Use the [replay instructions](../../OPERATING.md#replay-a-release-notification)
 for the workflow inputs and delivery checks.
+
+## Dependency updates
+
+Pin Courier runs npm and GitHub Actions version scans for this repository.
+Dependabot alerts and security update pull requests are enabled, with both
+version-update pull request limits set to zero. The [operator instructions](../../OPERATING.md#dependency-updates)
+give the dedicated scan command and the job to verify.
