@@ -26,3 +26,14 @@ test('the r02 seed retains the source definitions and conditional aliases', () =
   assert.equal(catalog.definitions.find((row) => row.term === 'Stat card row').family, 'Statistics collection');
   assert.equal(catalog.aliases.find((row) => row.alias === 'S-Curve').mode, 'conditional');
 });
+
+test('researched module behaviors have distinct keys, a practical check and a primary reference', () => {
+  for (const entry of catalog.definitions.filter((row) => row.sourceUrl)) {
+    assert.equal(new URL(entry.sourceUrl).protocol, 'https:');
+    assert.ok(entry.acceptance && entry.capabilities.length > 0);
+    assert.deepEqual([...new Set(entry.capabilities)], entry.capabilities);
+  }
+  const locator = catalog.definitions.find((row) => row.id === 'location-finder');
+  assert.deepEqual(locator.capabilities, ['location-query', 'location-results']);
+  assert.ok(catalog.aliases.find((row) => row.alias === 'Store locator').families.includes(locator.family));
+});

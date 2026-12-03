@@ -2061,6 +2061,121 @@
       "purpose": "Keeps one conversion action visible while reading",
       "parts": "Prompt text, button, optional dismiss",
       "variants": "Bottom bar, mobile only, or scroll-triggered"
+    },
+    {
+      "id": "image-comparison",
+      "familyId": "image-comparison",
+      "term": "Image comparison",
+      "family": "Image comparison",
+      "role": "module",
+      "section": "Shared rendering families",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Compare two aligned images interactively",
+      "parts": "Two image assets, labels, descriptions and control",
+      "variants": "Horizontal or vertical comparison",
+      "capabilities": [
+        "paired-images",
+        "comparison-position-control"
+      ],
+      "acceptance": "Preserve both labeled assets and expose the comparison position to keyboard and pointer users.",
+      "sourceUrl": "https://juxtapose.knightlab.com/"
+    },
+    {
+      "id": "location-finder",
+      "familyId": "location-finder",
+      "term": "Location finder",
+      "family": "Location finder",
+      "role": "module",
+      "section": "Shared rendering families",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Locate matching physical destinations from a place query",
+      "parts": "Search input, location records and result links",
+      "variants": "City or postal code search; optional map",
+      "capabilities": [
+        "location-query",
+        "location-results"
+      ],
+      "acceptance": "A supported place or postal query returns matching locations. An empty result remains understandable without a map.",
+      "sourceUrl": "https://doc.sitecore.com/xp/en/users/sxa/103/sitecore-experience-accelerator/use-the-sxa-search-components.html"
+    },
+    {
+      "id": "pdf-viewer",
+      "familyId": "pdf-viewer",
+      "term": "PDF viewer",
+      "family": "PDF viewer",
+      "role": "module",
+      "section": "Shared rendering families",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Read a referenced PDF on the page",
+      "parts": "PDF asset, document title, source link and viewer",
+      "variants": "Inline or expanded view",
+      "capabilities": [
+        "pdf-asset",
+        "inline-document-view"
+      ],
+      "acceptance": "The inline document and its accessible file link refer to the same CMS asset.",
+      "sourceUrl": "https://experienceleague.adobe.com/en/docs/experience-manager-core-components/using/wcm-components/pdf-viewer"
+    },
+    {
+      "id": "product-variant-selector",
+      "familyId": "product-variant-selector",
+      "term": "Product variant selector",
+      "family": "Product variant selector",
+      "role": "module",
+      "section": "Shared rendering families",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Select a sellable combination of product options",
+      "parts": "Product reference, option values, selected variant and availability",
+      "variants": "Single or multiple option dimensions",
+      "capabilities": [
+        "variant-options",
+        "variant-selection",
+        "variant-availability"
+      ],
+      "acceptance": "A valid option combination selects its product variant. An unavailable combination exposes its state.",
+      "sourceUrl": "https://shopify.dev/docs/storefronts/themes/product-merchandising/variants"
+    },
+    {
+      "id": "step-by-step-navigation",
+      "familyId": "step-by-step-navigation",
+      "term": "Step by step navigation",
+      "family": "Step by step navigation",
+      "role": "module",
+      "section": "Shared rendering families",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Navigate a journey across ordered destinations",
+      "parts": "Step titles, ordered guidance, destination links",
+      "variants": "Single or multiple links per step",
+      "capabilities": [
+        "ordered-journey-steps",
+        "step-destination-links"
+      ],
+      "acceptance": "The authored sequence and its links survive rendering, including steps that lead to separate services.",
+      "sourceUrl": "https://design-guide.publishing.service.gov.uk/frontend-templates/step-by-step-nav/"
+    },
+    {
+      "id": "task-list",
+      "familyId": "task-list",
+      "term": "Task list",
+      "family": "Task list",
+      "role": "module",
+      "section": "Shared rendering families",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Resume tasks with a visible completion state",
+      "parts": "Task links, descriptions and per-task status",
+      "variants": "Independent tasks or grouped tasks",
+      "capabilities": [
+        "task-destination-links",
+        "task-completion-status"
+      ],
+      "acceptance": "Each task exposes its name and current completion state together, including when navigating by keyboard.",
+      "sourceUrl": "https://design-system.service.gov.uk/components/task-list/"
     }
   ],
   "aliases": [
@@ -2447,6 +2562,66 @@
       ],
       "mode": "conditional",
       "condition": "Navigation when it carries site destinations; Dropdown menu when it only lists account actions."
+    },
+    {
+      "alias": "Before and after image comparison",
+      "destination": "Image comparison",
+      "families": [
+        "Image comparison"
+      ],
+      "mode": "equivalent",
+      "condition": "Compare two aligned images interactively.",
+      "sourceUrl": "https://juxtapose.knightlab.com/"
+    },
+    {
+      "alias": "Store locator",
+      "destination": "Location finder",
+      "families": [
+        "Location finder"
+      ],
+      "mode": "equivalent",
+      "condition": "Locate matching physical destinations from a place query.",
+      "sourceUrl": "https://doc.sitecore.com/xp/en/users/sxa/103/sitecore-experience-accelerator/use-the-sxa-search-components.html"
+    },
+    {
+      "alias": "Branch locator",
+      "destination": "Location finder",
+      "families": [
+        "Location finder"
+      ],
+      "mode": "equivalent",
+      "condition": "Locate matching physical destinations from a place query.",
+      "sourceUrl": "https://doc.sitecore.com/xp/en/users/sxa/103/sitecore-experience-accelerator/use-the-sxa-search-components.html"
+    },
+    {
+      "alias": "Embedded PDF viewer",
+      "destination": "PDF viewer",
+      "families": [
+        "PDF viewer"
+      ],
+      "mode": "equivalent",
+      "condition": "Read a referenced PDF on the page.",
+      "sourceUrl": "https://experienceleague.adobe.com/en/docs/experience-manager-core-components/using/wcm-components/pdf-viewer"
+    },
+    {
+      "alias": "Product variant picker",
+      "destination": "Product variant selector",
+      "families": [
+        "Product variant selector"
+      ],
+      "mode": "equivalent",
+      "condition": "Select a sellable combination of product options.",
+      "sourceUrl": "https://shopify.dev/docs/storefronts/themes/product-merchandising/variants"
+    },
+    {
+      "alias": "Service task list",
+      "destination": "Task list",
+      "families": [
+        "Task list"
+      ],
+      "mode": "equivalent",
+      "condition": "Resume tasks with a visible completion state.",
+      "sourceUrl": "https://design-system.service.gov.uk/components/task-list/"
     }
   ]
 }
