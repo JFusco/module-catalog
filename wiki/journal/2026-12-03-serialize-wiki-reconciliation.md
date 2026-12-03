@@ -2,6 +2,8 @@
 title: "Serialize wiki reconciliation"
 date: 2026-12-03
 topics: [release-operations]
+issue: 'https://github.com/jfusco/module-catalog/issues/25'
+issues: ['https://github.com/jfusco/module-catalog/issues/25']
 ---
 
 # Serialize wiki reconciliation
