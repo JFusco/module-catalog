@@ -1,0 +1,28 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import catalog from '../catalog/modules.json' with { type: 'json' };
+
+test('definitions have stable identities, named families and explicit ownership', () => {
+  const ids = new Set();
+  const roles = new Set(['module', 'container', 'primitive', 'page-type', 'platform-utility']);
+  const families = new Map();
+  for (const entry of catalog.definitions) {
+    assert.match(entry.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.ok(!ids.has(entry.id), entry.id);
+    ids.add(entry.id);
+    assert.ok(roles.has(entry.role) && entry.term && entry.family && entry.purpose, entry.id);
+    if (families.has(entry.familyId)) assert.equal(families.get(entry.familyId), entry.family);
+    families.set(entry.familyId, entry.family);
+  }
+  for (const alias of catalog.aliases) {
+    assert.ok(alias.alias && alias.condition && alias.families.length);
+    assert.ok(['equivalent', 'conditional', 'composition', 'category'].includes(alias.mode));
+  }
+});
+
+test('the r02 seed retains the source definitions and conditional aliases', () => {
+  assert.equal(catalog.definitions.filter((row) => !row.sourceUrl).length, 158);
+  assert.equal(catalog.aliases.filter((row) => !row.sourceUrl).length, 41);
+  assert.equal(catalog.definitions.find((row) => row.term === 'Stat card row').family, 'Statistics collection');
+  assert.equal(catalog.aliases.find((row) => row.alias === 'S-Curve').mode, 'conditional');
+});

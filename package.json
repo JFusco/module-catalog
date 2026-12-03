@@ -1,0 +1,12 @@
+{
+  "name": "@jfusco/module-catalog",
+  "version": "1.0.0",
+  "description": "Module names, ownership roles and rendering requirements",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./catalog/modules.json" },
+  "files": ["catalog/modules.json", "README.md"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=22" },
+  "repository": "github:JFusco/module-catalog"
+}

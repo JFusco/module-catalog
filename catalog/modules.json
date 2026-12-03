@@ -1,0 +1,2452 @@
+{
+  "schemaVersion": 1,
+  "provenance": {
+    "source": "General module vocabulary r02",
+    "repository": "verndale/migrator",
+    "commit": "3f41122cdd1b9c4b117f2be20ad4d6d1f9abc998",
+    "path": "skills/migration-discovery/references/module-vocabulary-r02.md",
+    "sha256": "e4692d16acbdcb3b5f11515efc044a975b1c5736d716aedc46c53f60aa5f77fb"
+  },
+  "definitions": [
+    {
+      "id": "feature-card-grid",
+      "familyId": "feature-card-grid",
+      "term": "Feature card grid",
+      "family": "Feature card grid",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Highlights related offerings, services, or journeys",
+      "parts": "Heading, cards with image, title, description, and link",
+      "variants": "2, 3, or 4 columns; image or text-only cards"
+    },
+    {
+      "id": "feature-card-row",
+      "familyId": "feature-card-row",
+      "term": "Feature card row",
+      "family": "Feature card row",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Presents a short set of prioritized features",
+      "parts": "Eyebrow, heading, supporting copy, cards, links",
+      "variants": "2, 3, or 4 cards; horizontal or stacked"
+    },
+    {
+      "id": "generic-text-card-grid",
+      "familyId": "generic-text-card-grid",
+      "term": "Generic text card grid",
+      "family": "Generic text card grid",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Presents related text-first items without requiring imagery",
+      "parts": "Heading, card title, summary, link",
+      "variants": "2 or 3 columns; bordered or unbordered"
+    },
+    {
+      "id": "image-card-grid",
+      "familyId": "image-card-grid",
+      "term": "Image card grid",
+      "family": "Image card grid",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Presents image-led content cards",
+      "parts": "Image, eyebrow, heading, summary, CTA",
+      "variants": "2, 3, or 4 columns; fixed or variable image ratio"
+    },
+    {
+      "id": "content-card-grid",
+      "familyId": "content-card-grid",
+      "term": "Content card grid",
+      "family": "Content card grid",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Presents a flexible collection of editorial or promotional cards",
+      "parts": "Heading, cards, image, metadata, description, CTA",
+      "variants": "Grid, carousel, or highlighted-card layout"
+    },
+    {
+      "id": "content-card-carousel",
+      "familyId": "content-card-carousel",
+      "term": "Content card carousel",
+      "family": "Content card carousel",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Presents cards in a horizontally navigable sequence",
+      "parts": "Cards, previous/next controls, pagination indicators",
+      "variants": "Full bleed, contained, swipeable, or autoplay"
+    },
+    {
+      "id": "stat-card-row",
+      "familyId": "statistics-collection",
+      "term": "Stat card row",
+      "family": "Statistics collection",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "merge",
+      "pattern": null,
+      "purpose": "Communicates a small set of metrics or proof points",
+      "parts": "Label, statistic, supporting note",
+      "variants": "2 or 3 cards; row or stacked column"
+    },
+    {
+      "id": "stats-highlights-row",
+      "familyId": "statistics-collection",
+      "term": "Stats highlights row",
+      "family": "Statistics collection",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "merge",
+      "pattern": null,
+      "purpose": "Emphasizes a larger set of outcome or performance statistics",
+      "parts": "Eyebrow, value, label, supporting copy",
+      "variants": "3 or more items; row, grid, or carousel"
+    },
+    {
+      "id": "50-50-media-and-text",
+      "familyId": "media-object",
+      "term": "50/50 media and text",
+      "family": "Media object",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "package",
+      "pattern": "media-object",
+      "purpose": "Pairs supporting imagery with editorial content",
+      "parts": "Image, heading, body copy, CTA",
+      "variants": "Image left or right; stacked mobile layout"
+    },
+    {
+      "id": "s-curve",
+      "familyId": "s-curve",
+      "term": "S-curve",
+      "family": "S-curve",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "context-required",
+      "pattern": null,
+      "purpose": "Builds an alternating sequence of media-and-text bands",
+      "parts": "Image, heading, body copy, CTA, media position",
+      "variants": "Image left/right; alternating or fixed alignment"
+    },
+    {
+      "id": "overview",
+      "familyId": "overview",
+      "term": "Overview",
+      "family": "Overview",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Introduces a page, topic, organization, or offering",
+      "parts": "Eyebrow, heading, description, media or supporting content",
+      "variants": "Media left/right; image, video, card, or map support"
+    },
+    {
+      "id": "callout",
+      "familyId": "content-callout",
+      "term": "Callout",
+      "family": "Content callout",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "merge",
+      "pattern": null,
+      "purpose": "Draws attention to a focused message or action",
+      "parts": "Heading, body copy, link or button",
+      "variants": "Generic, rich text, related links, research, or RSS"
+    },
+    {
+      "id": "cta-wrapper",
+      "familyId": "cta-wrapper",
+      "term": "CTA wrapper",
+      "family": "CTA wrapper",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Provides a compact inline action within page content",
+      "parts": "Prompt text and one text-link CTA",
+      "variants": "Bordered bar, accent rule, inline, or full-width"
+    },
+    {
+      "id": "cta-buttons-row",
+      "familyId": "cta-buttons-row",
+      "term": "CTA buttons row",
+      "family": "CTA buttons row",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Groups multiple calls to action in a structured section",
+      "parts": "Section heading, button group, links",
+      "variants": "One or two buttons; stacked or inline"
+    },
+    {
+      "id": "banner",
+      "familyId": "banner",
+      "term": "Banner",
+      "family": "Banner",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "context-required",
+      "pattern": null,
+      "purpose": "Communicates a focused message or promotion across a page section",
+      "parts": "Heading, body copy, image or icon, CTA",
+      "variants": "Image banner, text banner, announcement, or conversion banner"
+    },
+    {
+      "id": "announcement-bar",
+      "familyId": "announcement-bar",
+      "term": "Announcement bar",
+      "family": "Announcement bar",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "context-required",
+      "pattern": null,
+      "purpose": "Communicates a timely site-wide or page-level message",
+      "parts": "Message, start/end dates, dismiss action, optional link",
+      "variants": "Scheduled, dismissible, global, or page-specific"
+    },
+    {
+      "id": "conversion-banner",
+      "familyId": "conversion-banner",
+      "term": "Conversion banner",
+      "family": "Conversion banner",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "context-required",
+      "pattern": null,
+      "purpose": "Drives a focused conversion action",
+      "parts": "Heading, supporting copy, CTA, optional image",
+      "variants": "Inline, full-width, or section-level"
+    },
+    {
+      "id": "testimonial",
+      "familyId": "quote",
+      "term": "Testimonial",
+      "family": "Quote",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "package",
+      "pattern": "quote",
+      "purpose": "Presents a single customer, employee, or stakeholder quote",
+      "parts": "Quote, name, role, organization, optional image",
+      "variants": "Static quote, quote card, or media quote"
+    },
+    {
+      "id": "testimonial-carousel",
+      "familyId": "testimonial-carousel",
+      "term": "Testimonial carousel",
+      "family": "Testimonial carousel",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Presents multiple testimonials in a navigable sequence",
+      "parts": "Quote cards, author details, controls",
+      "variants": "Slides per view; autoplay or manual navigation"
+    },
+    {
+      "id": "quote-carousel",
+      "familyId": "testimonial-carousel",
+      "term": "Quote carousel",
+      "family": "Testimonial carousel",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "merge",
+      "pattern": null,
+      "purpose": "Presents multiple quotes as a rotating content block",
+      "parts": "Quote, author, organization, controls",
+      "variants": "Full-width, rail, or theme variants"
+    },
+    {
+      "id": "logo-row",
+      "familyId": "logo-row",
+      "term": "Logo row",
+      "family": "Logo row",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "context-required",
+      "pattern": null,
+      "purpose": "Displays partner, client, accreditation, or media logos",
+      "parts": "Logos, optional links, optional heading",
+      "variants": "Static row, wrapped grid, or carousel"
+    },
+    {
+      "id": "logo-carousel",
+      "familyId": "logo-carousel",
+      "term": "Logo carousel",
+      "family": "Logo carousel",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "context-required",
+      "pattern": null,
+      "purpose": "Displays a navigable collection of logos",
+      "parts": "Logo cards, controls, optional heading",
+      "variants": "Continuous marquee, swipeable, or paginated"
+    },
+    {
+      "id": "link-list",
+      "familyId": "link-list",
+      "term": "Link list",
+      "family": "Link list",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Groups related navigation or resource links",
+      "parts": "Heading, link labels, descriptions, optional icons",
+      "variants": "One or multiple columns; grouped or ungrouped"
+    },
+    {
+      "id": "related-links",
+      "familyId": "related-links",
+      "term": "Related links",
+      "family": "Related links",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Provides contextual links to nearby content or journeys",
+      "parts": "Heading, links, optional descriptions or icons",
+      "variants": "Link list, cards, or rail module"
+    },
+    {
+      "id": "success-story",
+      "familyId": "success-story",
+      "term": "Success story",
+      "family": "Success story",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Highlights an outcome through editorial storytelling",
+      "parts": "Image or media, heading, summary, metadata, CTA",
+      "variants": "Card, media block, or full detail layout"
+    },
+    {
+      "id": "customer-stories",
+      "familyId": "customer-stories",
+      "term": "Customer stories",
+      "family": "Customer stories",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Promotes customer or case-study content",
+      "parts": "Featured card, supporting cards, metadata, CTA",
+      "variants": "Highlighted card plus cards; grid or carousel"
+    },
+    {
+      "id": "contact-form",
+      "familyId": "form",
+      "term": "Contact form",
+      "family": "Form",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "package",
+      "pattern": "form",
+      "purpose": "Captures an inquiry or request",
+      "parts": "Intro copy, fields, consent, submit action, confirmation",
+      "variants": "Short form, long form, side form, or embedded form"
+    },
+    {
+      "id": "form-container",
+      "familyId": "form-container",
+      "term": "Form container",
+      "family": "Form container",
+      "role": "container",
+      "section": "Content and marketing modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Provides a layout wrapper for an embedded form",
+      "parts": "Heading, intro copy, form embed, consent, confirmation",
+      "variants": "Form left/right, form bottom, or full-width"
+    },
+    {
+      "id": "form-lead-in",
+      "familyId": "form-lead-in",
+      "term": "Form lead-in",
+      "family": "Form lead-in",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Introduces a conversion form in a masthead or section",
+      "parts": "Eyebrow, heading, body copy, embedded form",
+      "variants": "Form right, form bottom, or stacked"
+    },
+    {
+      "id": "features-accordion",
+      "familyId": "accordion",
+      "term": "Features accordion",
+      "family": "Accordion",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "package",
+      "pattern": "accordion",
+      "purpose": "Organizes detailed feature or benefit content",
+      "parts": "Section heading, expandable items, body copy, optional media",
+      "variants": "Single-open or multi-open; with or without images"
+    },
+    {
+      "id": "faq-accordion",
+      "familyId": "accordion",
+      "term": "FAQ accordion",
+      "family": "Accordion",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "package",
+      "pattern": "accordion",
+      "purpose": "Answers common questions in expandable sections",
+      "parts": "Question and answer pairs",
+      "variants": "Single-open or multi-open; page-level or inline"
+    },
+    {
+      "id": "general-accordion",
+      "familyId": "accordion",
+      "term": "General accordion",
+      "family": "Accordion",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "package",
+      "pattern": "accordion",
+      "purpose": "Provides reusable expandable rich-text sections",
+      "parts": "Heading, introduction, titled sections, rich text",
+      "variants": "Single-open or multi-open; section or page body"
+    },
+    {
+      "id": "reference-accordion",
+      "familyId": "accordion",
+      "term": "Reference accordion",
+      "family": "Accordion",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "package",
+      "pattern": "accordion",
+      "purpose": "Groups footnotes, references, or supporting source material",
+      "parts": "Section heading, expandable reference items, links",
+      "variants": "Single-open or multi-open; inline or detail-page rail"
+    },
+    {
+      "id": "tabbed-content",
+      "familyId": "tabs",
+      "term": "Tabbed content",
+      "family": "Tabs",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "package",
+      "pattern": "tabs",
+      "purpose": "Organizes related content into switchable panels",
+      "parts": "Tab labels, panel headings, body content, optional media",
+      "variants": "Horizontal tabs, vertical tabs, scrollable tabs"
+    },
+    {
+      "id": "horizontal-tabs",
+      "familyId": "tabs",
+      "term": "Horizontal tabs",
+      "family": "Tabs",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "package",
+      "pattern": "tabs",
+      "purpose": "Presents panels in a horizontal tab navigation",
+      "parts": "Tab labels, active state, panel content",
+      "variants": "Desktop horizontal; mobile scroll or accordion fallback"
+    },
+    {
+      "id": "vertical-tabs",
+      "familyId": "tabs",
+      "term": "Vertical tabs",
+      "family": "Tabs",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "package",
+      "pattern": "tabs",
+      "purpose": "Presents navigation and content in a two-column arrangement",
+      "parts": "Tab list, active panel, supporting content",
+      "variants": "Left navigation, right navigation, or stacked mobile"
+    },
+    {
+      "id": "video-row",
+      "familyId": "video-callout",
+      "term": "Video row",
+      "family": "Video callout",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "merge",
+      "pattern": null,
+      "purpose": "Places video content within an editorial content flow",
+      "parts": "Video thumbnail/player, heading, summary, CTA",
+      "variants": "Inline player, modal player, or full-width row"
+    },
+    {
+      "id": "video-callout",
+      "familyId": "video-callout",
+      "term": "Video callout",
+      "family": "Video callout",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Promotes a video within surrounding page content",
+      "parts": "Thumbnail, title, summary, play action",
+      "variants": "Inline player, modal player, or linked detail page"
+    },
+    {
+      "id": "video-modal",
+      "familyId": "modal",
+      "term": "Video modal",
+      "family": "Modal",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "package",
+      "pattern": "modal",
+      "purpose": "Plays video without leaving the current page",
+      "parts": "Trigger card, modal player, caption or transcript",
+      "variants": "Vimeo, Brightcove, or other approved provider"
+    },
+    {
+      "id": "html-embed",
+      "familyId": "html-embed",
+      "term": "HTML embed",
+      "family": "HTML embed",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Hosts approved external or custom interactive content",
+      "parts": "Embed code, accessible title, fallback content",
+      "variants": "Interactive tool, chart, calculator, or third-party embed"
+    },
+    {
+      "id": "interactive-embed",
+      "familyId": "interactive-embed",
+      "term": "Interactive embed",
+      "family": "Interactive embed",
+      "role": "module",
+      "section": "Content and marketing modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Hosts a self-contained interactive experience",
+      "parts": "Embed root, configuration identifier, fallback state",
+      "variants": "Calculator, visualization, map, or third-party experience"
+    },
+    {
+      "id": "blog-listing",
+      "familyId": "blog-listing",
+      "term": "Blog listing",
+      "family": "Blog listing",
+      "role": "module",
+      "section": "Listing, search, and discovery modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Displays and filters blog content",
+      "parts": "Search or filters, cards, metadata, pagination or load more",
+      "variants": "Grid, list, featured-first, or sidebar utility layout"
+    },
+    {
+      "id": "event-listing",
+      "familyId": "event-listing",
+      "term": "Event listing",
+      "family": "Event listing",
+      "role": "module",
+      "section": "Listing, search, and discovery modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Displays upcoming or past events",
+      "parts": "Date, title, location, event type, filters, cards",
+      "variants": "Searchable, filterable, calendar-oriented, or load more"
+    },
+    {
+      "id": "event-listing-card-grid",
+      "familyId": "event-listing",
+      "term": "Event listing card grid",
+      "family": "Event listing",
+      "role": "module",
+      "section": "Listing, search, and discovery modules",
+      "decision": "merge",
+      "pattern": null,
+      "purpose": "Presents event results as a responsive card grid",
+      "parts": "Result count, filters, event cards, pagination",
+      "variants": "2 or 3 columns; grid or list fallback"
+    },
+    {
+      "id": "people-listing",
+      "familyId": "people-listing",
+      "term": "People listing",
+      "family": "People listing",
+      "role": "module",
+      "section": "Listing, search, and discovery modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Helps users find people by role, practice, or location",
+      "parts": "Search, filters, profile cards, pagination",
+      "variants": "Meet our team, directory, or filtered listing"
+    },
+    {
+      "id": "people-tab-list",
+      "familyId": "people-tab-list",
+      "term": "People tab list",
+      "family": "People tab list",
+      "role": "module",
+      "section": "Listing, search, and discovery modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Organizes people by a small set of categories or tabs",
+      "parts": "Tab labels, people cards, optional metadata",
+      "variants": "Horizontal tabs, vertical tabs, or segmented controls"
+    },
+    {
+      "id": "publication-listing",
+      "familyId": "publication-listing",
+      "term": "Publication listing",
+      "family": "Publication listing",
+      "role": "module",
+      "section": "Listing, search, and discovery modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Displays news, publications, or research content",
+      "parts": "Search, filters, content cards, metadata",
+      "variants": "News and publications, research, or document listing"
+    },
+    {
+      "id": "search-results",
+      "familyId": "search-results",
+      "term": "Search results",
+      "family": "Search results",
+      "role": "module",
+      "section": "Listing, search, and discovery modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Returns content matching a user query",
+      "parts": "Search field, filters, applied filters, result cards, pagination",
+      "variants": "Global search, site search, or content-type-specific search"
+    },
+    {
+      "id": "search-listing",
+      "familyId": "search-listing",
+      "term": "Search listing",
+      "family": "Search listing",
+      "role": "module",
+      "section": "Listing, search, and discovery modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Displays the result list portion of a search experience",
+      "parts": "Search result cards, tags, descriptions, empty state",
+      "variants": "Full-width listing, grid, or right-rail filter layout"
+    },
+    {
+      "id": "filtered-listing",
+      "familyId": "filtered-listing",
+      "term": "Filtered listing",
+      "family": "Filtered listing",
+      "role": "module",
+      "section": "Listing, search, and discovery modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Provides faceted search and filtered results",
+      "parts": "Search input, filter panel, result count, cards, pagination",
+      "variants": "Card listing, list listing, taxonomy-filtered, or date-filtered"
+    },
+    {
+      "id": "topic-explorer",
+      "familyId": "topic-explorer",
+      "term": "Topic explorer",
+      "family": "Topic explorer",
+      "role": "module",
+      "section": "Listing, search, and discovery modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Helps users browse a subject area or content taxonomy",
+      "parts": "Topic navigation, cards, summaries, links",
+      "variants": "Explore landing page, topic listing, or topic detail"
+    },
+    {
+      "id": "knowledge-navigator",
+      "familyId": "knowledge-navigator",
+      "term": "Knowledge navigator",
+      "family": "Knowledge navigator",
+      "role": "module",
+      "section": "Listing, search, and discovery modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Provides structured navigation through a large information set",
+      "parts": "Categories, topics, jump links, related content",
+      "variants": "Hierarchical, guided, searchable, or previous/next navigation"
+    },
+    {
+      "id": "video-listing",
+      "familyId": "video-listing",
+      "term": "Video listing",
+      "family": "Video listing",
+      "role": "module",
+      "section": "Listing, search, and discovery modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Displays a searchable or curated video collection",
+      "parts": "Video cards, filters, metadata, pagination",
+      "variants": "Listing, detail, or featured video callout"
+    },
+    {
+      "id": "research-listing",
+      "familyId": "research-listing",
+      "term": "Research listing",
+      "family": "Research listing",
+      "role": "module",
+      "section": "Listing, search, and discovery modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Aggregates research-oriented content",
+      "parts": "Cards, categories, filters, dates, downloads",
+      "variants": "Research landing page, research module, or publication listing"
+    },
+    {
+      "id": "insights-listing",
+      "familyId": "insights-listing",
+      "term": "Insights listing",
+      "family": "Insights listing",
+      "role": "module",
+      "section": "Listing, search, and discovery modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Aggregates insight-oriented content",
+      "parts": "Search input, facet filters, result count, insight cards",
+      "variants": "General insights, related insights, or paginated search"
+    },
+    {
+      "id": "insights-card-stack",
+      "familyId": "insights-card-stack",
+      "term": "Insights card stack",
+      "family": "Insights card stack",
+      "role": "module",
+      "section": "Listing, search, and discovery modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Presents a vertical stack of insight cards",
+      "parts": "Card image, category, title, summary, CTA",
+      "variants": "Stacked, highlighted first card, or rail placement"
+    },
+    {
+      "id": "related-insights-carousel",
+      "familyId": "related-insights-carousel",
+      "term": "Related insights carousel",
+      "family": "Related insights carousel",
+      "role": "module",
+      "section": "Listing, search, and discovery modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Promotes related insights from the current content",
+      "parts": "Insight cards, controls, optional heading",
+      "variants": "Contained, full-width, or rail carousel"
+    },
+    {
+      "id": "related-solutions-link-list",
+      "familyId": "related-solutions-link-list",
+      "term": "Related solutions link list",
+      "family": "Related solutions link list",
+      "role": "module",
+      "section": "Listing, search, and discovery modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Connects an insight or detail page to related solutions",
+      "parts": "Heading, solution links, descriptions",
+      "variants": "Link list, card list, or right-rail module"
+    },
+    {
+      "id": "tag-cloud",
+      "familyId": "tag-cloud",
+      "term": "Tag cloud",
+      "family": "Tag cloud",
+      "role": "module",
+      "section": "Listing, search, and discovery modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Provides a visual index of topics or categories",
+      "parts": "Tags, counts, links",
+      "variants": "Weighted size, alphabetical list, or grouped terms"
+    },
+    {
+      "id": "glossary-table",
+      "familyId": "glossary-table",
+      "term": "Glossary table",
+      "family": "Glossary table",
+      "role": "module",
+      "section": "Listing, search, and discovery modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Presents terms and definitions in a structured index",
+      "parts": "Term, definition, category, search or filters",
+      "variants": "Alphabetical table, grouped list, or searchable glossary"
+    },
+    {
+      "id": "dictionary",
+      "familyId": "dictionary",
+      "term": "Dictionary",
+      "family": "Dictionary",
+      "role": "module",
+      "section": "Listing, search, and discovery modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Provides contextual term definitions or glossary interactions",
+      "parts": "Term links, definition list, modal content",
+      "variants": "Startup dictionary, inline tooltip, or modal definition"
+    },
+    {
+      "id": "article-detail",
+      "familyId": "rich-text",
+      "term": "Article detail",
+      "family": "Rich text",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "package",
+      "pattern": "rich-text",
+      "purpose": "Renders the primary rich-text body of an article",
+      "parts": "Headings, paragraphs, lists, links, inline media, footnotes",
+      "variants": "Blog, insight, news, or publication detail"
+    },
+    {
+      "id": "rich-text-row",
+      "familyId": "rich-text",
+      "term": "Rich text row",
+      "family": "Rich text",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "package",
+      "pattern": "rich-text",
+      "purpose": "Adds an author-controlled rich-text section to a flexible body",
+      "parts": "Heading, rich text, optional links or media",
+      "variants": "Full-width, left rail, or flexible content area"
+    },
+    {
+      "id": "generic-rich-text",
+      "familyId": "rich-text",
+      "term": "Generic rich text",
+      "family": "Rich text",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "package",
+      "pattern": "rich-text",
+      "purpose": "Provides a reusable long-form rich-text block",
+      "parts": "Headings, paragraphs, lists, tables, media",
+      "variants": "Full-width, left rail, or right rail"
+    },
+    {
+      "id": "authors-row",
+      "familyId": "authors-row",
+      "term": "Authors row",
+      "family": "Authors row",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Displays one or more content authors",
+      "parts": "Author names, photos, roles, links",
+      "variants": "Single author, multiple authors, or linked bios"
+    },
+    {
+      "id": "about-author",
+      "familyId": "about-author",
+      "term": "About author",
+      "family": "About author",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Provides an author biography or contact block",
+      "parts": "Photo, name, bio, role, link, contact details",
+      "variants": "Inline, rail card, or detail-page section"
+    },
+    {
+      "id": "people-detail-card",
+      "familyId": "card",
+      "term": "People detail card",
+      "family": "Card",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "package",
+      "pattern": "card",
+      "purpose": "Promotes a person within a supporting rail or card group",
+      "parts": "Photo, name, role, practice, link",
+      "variants": "Compact card, full card, or contact card"
+    },
+    {
+      "id": "contact-card",
+      "familyId": "card",
+      "term": "Contact card",
+      "family": "Card",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "package",
+      "pattern": "card",
+      "purpose": "Provides contact information for a person, team, or office",
+      "parts": "Name, role, phone, email, address, CTA",
+      "variants": "Person, office, team, or rail card"
+    },
+    {
+      "id": "detail-key-points",
+      "familyId": "detail-key-points",
+      "term": "Detail key points",
+      "family": "Detail key points",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Highlights important takeaways from a detail page",
+      "parts": "Heading, short points, optional icons",
+      "variants": "Bulleted list, numbered list, or rail card"
+    },
+    {
+      "id": "detail-stats",
+      "familyId": "statistics-collection",
+      "term": "Detail stats",
+      "family": "Statistics collection",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "merge",
+      "pattern": null,
+      "purpose": "Presents outcome metrics on a detail page",
+      "parts": "Stat cards with eyebrow, value, and note",
+      "variants": "Left-rail row, right-rail stack, or case-study metrics"
+    },
+    {
+      "id": "detail-quote",
+      "familyId": "quote",
+      "term": "Detail quote",
+      "family": "Quote",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "package",
+      "pattern": "quote",
+      "purpose": "Presents a supporting quote on a detail page",
+      "parts": "Quote, author, role, optional logo or image",
+      "variants": "Left rail, right rail, or theme variants"
+    },
+    {
+      "id": "detail-feature",
+      "familyId": "detail-feature",
+      "term": "Detail feature",
+      "family": "Detail feature",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Presents a focused supporting feature in a detail-page rail",
+      "parts": "Heading, body copy, media, CTA",
+      "variants": "Left rail, right rail, or full-width"
+    },
+    {
+      "id": "detail-image-banner",
+      "familyId": "detail-image-banner",
+      "term": "Detail image banner",
+      "family": "Detail image banner",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Promotes supporting content through imagery",
+      "parts": "Image, heading, body copy, CTA",
+      "variants": "Left rail, right rail, or sidebar treatment"
+    },
+    {
+      "id": "detail-cta-banner",
+      "familyId": "detail-cta-banner",
+      "term": "Detail CTA banner",
+      "family": "Detail CTA banner",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Presents a conversion action on a detail page",
+      "parts": "Heading, body copy, CTA, optional icon",
+      "variants": "Left rail, right rail, or full-width"
+    },
+    {
+      "id": "detail-form",
+      "familyId": "form",
+      "term": "Detail form",
+      "family": "Form",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "package",
+      "pattern": "form",
+      "purpose": "Provides a lead-generation or gated-content form",
+      "parts": "Form heading, fields, consent, confirmation",
+      "variants": "Left rail, right rail, or inline"
+    },
+    {
+      "id": "detail-related",
+      "familyId": "detail-related",
+      "term": "Detail related",
+      "family": "Detail related",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Shows a small set of related content on a detail page",
+      "parts": "Heading, related cards, metadata, links",
+      "variants": "Up to three cards, rail, or full-width"
+    },
+    {
+      "id": "detail-tags",
+      "familyId": "detail-tags",
+      "term": "Detail tags",
+      "family": "Detail tags",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Displays taxonomy associated with the current detail page",
+      "parts": "Tag labels, links, optional heading",
+      "variants": "Inline, left rail, or below article body"
+    },
+    {
+      "id": "detail-table-of-contents",
+      "familyId": "in-page-navigation",
+      "term": "Detail table of contents",
+      "family": "In-page navigation",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "package",
+      "pattern": "in-page-navigation",
+      "purpose": "Provides scroll-spy navigation for long-form content",
+      "parts": "Generated heading links, active state, scroll behavior",
+      "variants": "Right rail, inline mobile menu, or sticky navigation"
+    },
+    {
+      "id": "share-and-print",
+      "familyId": "share-and-print",
+      "term": "Share and print",
+      "family": "Share and print",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "context-required",
+      "pattern": null,
+      "purpose": "Provides page utility actions",
+      "parts": "Share button, social menu, print action, copy-link action",
+      "variants": "Share only, print only, or combined utility bar"
+    },
+    {
+      "id": "gated-content",
+      "familyId": "gated-content",
+      "term": "Gated content",
+      "family": "Gated content",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Captures a lead before revealing or delivering content",
+      "parts": "Intro copy, form, consent, document or content payload",
+      "variants": "Inline gate, modal gate, or document download"
+    },
+    {
+      "id": "document-generator",
+      "familyId": "document-generator",
+      "term": "Document generator",
+      "family": "Document generator",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Produces or delivers an approved document or PDF",
+      "parts": "Form inputs, approval state, generated document, download",
+      "variants": "Approval workflow, preview, or direct generation"
+    },
+    {
+      "id": "takeaways-card",
+      "familyId": "takeaways-card",
+      "term": "Takeaways card",
+      "family": "Takeaways card",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Summarizes important points from a detail page",
+      "parts": "Heading, short takeaway items, optional CTA",
+      "variants": "Rail card, top-of-article card, or inline block"
+    },
+    {
+      "id": "series-feature",
+      "familyId": "series-feature",
+      "term": "Series feature",
+      "family": "Series feature",
+      "role": "module",
+      "section": "Detail-page and supporting modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Promotes a series and related entries",
+      "parts": "Series title, summary, related article links",
+      "variants": "Conditional detail-page module or featured card"
+    },
+    {
+      "id": "flexible-content-area",
+      "familyId": "flexible-content-area",
+      "term": "Flexible content area",
+      "family": "Flexible content area",
+      "role": "container",
+      "section": "Layout and composition modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Allows authors to compose and reorder approved modules",
+      "parts": "Ordered child components, spacing controls, optional regions",
+      "variants": "Full-width, left rail, right rail, or centered column"
+    },
+    {
+      "id": "flexible-container",
+      "familyId": "flexible-container",
+      "term": "Flexible container",
+      "family": "Flexible container",
+      "role": "container",
+      "section": "Layout and composition modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Groups child modules under a shared layout and spacing contract",
+      "parts": "Heading, child content, layout settings",
+      "variants": "2-column, 3-column, or full-width"
+    },
+    {
+      "id": "three-section-flexible-container",
+      "familyId": "three-section-flexible-container",
+      "term": "Three-section flexible container",
+      "family": "Three-section flexible container",
+      "role": "container",
+      "section": "Layout and composition modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Arranges three related content sections",
+      "parts": "Three child areas, optional heading, links or cards",
+      "variants": "Equal columns, asymmetric columns, or stacked"
+    },
+    {
+      "id": "two-column-container",
+      "familyId": "two-column-container",
+      "term": "Two-column container",
+      "family": "Two-column container",
+      "role": "container",
+      "section": "Layout and composition modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Provides a reusable two-column composition",
+      "parts": "Left and right content areas",
+      "variants": "50/50, asymmetric, media/text, or rail layout"
+    },
+    {
+      "id": "right-rail-layout-container",
+      "familyId": "right-rail-layout-container",
+      "term": "Right-rail layout container",
+      "family": "Right-rail layout container",
+      "role": "container",
+      "section": "Layout and composition modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Establishes a main-content and supporting-rail arrangement",
+      "parts": "Main content area, right rail, rail modules",
+      "variants": "Detail page, article page, or resource page"
+    },
+    {
+      "id": "right-rail-section-container",
+      "familyId": "right-rail-section-container",
+      "term": "Right-rail section container",
+      "family": "Right-rail section container",
+      "role": "container",
+      "section": "Layout and composition modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Groups related supporting modules in a right rail",
+      "parts": "Heading, child cards or links",
+      "variants": "Contact, related content, or promotional rail"
+    },
+    {
+      "id": "navigation-column",
+      "familyId": "navigation-column",
+      "term": "Navigation column",
+      "family": "Navigation column",
+      "role": "module",
+      "section": "Layout and composition modules",
+      "decision": "context-required",
+      "pattern": null,
+      "purpose": "Provides structured local navigation beside page content",
+      "parts": "Heading, links, active state, nested items",
+      "variants": "Left rail, right rail, sticky, or collapsible"
+    },
+    {
+      "id": "section-header",
+      "familyId": "section-header",
+      "term": "Section header",
+      "family": "Section header",
+      "role": "module",
+      "section": "Layout and composition modules",
+      "decision": "package",
+      "pattern": "section-header",
+      "purpose": "Introduces a content section consistently",
+      "parts": "Eyebrow, heading, description, optional CTA",
+      "variants": "Heading-only, heading-plus-link, or heading-plus-buttons"
+    },
+    {
+      "id": "overview-container",
+      "familyId": "overview-container",
+      "term": "Overview container",
+      "family": "Overview container",
+      "role": "container",
+      "section": "Layout and composition modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Provides a flexible introductory composition",
+      "parts": "Heading, description, media, supporting module",
+      "variants": "Media, cards, map, or form support"
+    },
+    {
+      "id": "generic-components-area",
+      "familyId": "flexible-content-area",
+      "term": "Generic components area",
+      "family": "Flexible content area",
+      "role": "container",
+      "section": "Layout and composition modules",
+      "decision": "merge",
+      "pattern": null,
+      "purpose": "Provides an unrestricted author-composed content region",
+      "parts": "Any approved page-level components",
+      "variants": "Full-width, page body, or inherited region"
+    },
+    {
+      "id": "spacer",
+      "familyId": "spacer",
+      "term": "Spacer",
+      "family": "Spacer",
+      "role": "container",
+      "section": "Layout and composition modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Adds authored vertical space between content sections",
+      "parts": "Spacing value or responsive spacing settings",
+      "variants": "Top, bottom, breakpoint-specific, or fixed"
+    },
+    {
+      "id": "header",
+      "familyId": "header",
+      "term": "Header",
+      "family": "Header",
+      "role": "module",
+      "section": "Navigation, site chrome, and utility modules",
+      "decision": "package",
+      "pattern": "header",
+      "purpose": "Establishes global identity and top-level controls",
+      "parts": "Logo, utility links, navigation trigger, search, actions",
+      "variants": "Desktop, mobile, sticky, or compact"
+    },
+    {
+      "id": "utility-navigation",
+      "familyId": "navigation",
+      "term": "Utility navigation",
+      "family": "Navigation",
+      "role": "module",
+      "section": "Navigation, site chrome, and utility modules",
+      "decision": "package",
+      "pattern": "navigation",
+      "purpose": "Provides secondary global actions",
+      "parts": "Utility links, language selector, account or contact actions",
+      "variants": "Inline, dropdown, or mobile drawer"
+    },
+    {
+      "id": "primary-navigation",
+      "familyId": "navigation",
+      "term": "Primary navigation",
+      "family": "Navigation",
+      "role": "module",
+      "section": "Navigation, site chrome, and utility modules",
+      "decision": "package",
+      "pattern": "navigation",
+      "purpose": "Provides the main site information architecture",
+      "parts": "Multi-level links, active state, menu controls",
+      "variants": "Mega menu, flyout menu, or mobile accordion"
+    },
+    {
+      "id": "top-navigation-menu",
+      "familyId": "navigation",
+      "term": "Top navigation menu",
+      "family": "Navigation",
+      "role": "module",
+      "section": "Navigation, site chrome, and utility modules",
+      "decision": "package",
+      "pattern": "navigation",
+      "purpose": "Provides local or contextual navigation near the page header",
+      "parts": "Links, active state, optional CTA",
+      "variants": "Horizontal, dropdown, or sticky"
+    },
+    {
+      "id": "community-sub-navigation",
+      "familyId": "navigation",
+      "term": "Community sub-navigation",
+      "family": "Navigation",
+      "role": "module",
+      "section": "Navigation, site chrome, and utility modules",
+      "decision": "package",
+      "pattern": "navigation",
+      "purpose": "Provides page-specific navigation for a community or entity",
+      "parts": "Local links, active state, mobile action bar",
+      "variants": "Desktop subnav, mobile button bar, or sticky"
+    },
+    {
+      "id": "breadcrumbs",
+      "familyId": "breadcrumbs",
+      "term": "Breadcrumbs",
+      "family": "Breadcrumbs",
+      "role": "module",
+      "section": "Navigation, site chrome, and utility modules",
+      "decision": "package",
+      "pattern": "breadcrumbs",
+      "purpose": "Shows the user’s current location in the site hierarchy",
+      "parts": "Home link, ancestor links, current page",
+      "variants": "Inline, compact, or hidden on mobile"
+    },
+    {
+      "id": "masthead",
+      "familyId": "masthead",
+      "term": "Masthead",
+      "family": "Masthead",
+      "role": "module",
+      "section": "Navigation, site chrome, and utility modules",
+      "decision": "package",
+      "pattern": "masthead",
+      "purpose": "Introduces a page and establishes its primary heading",
+      "parts": "Heading, eyebrow, summary, image or background, CTA",
+      "variants": "Generic, media, 50/50, home, detail, or subpage"
+    },
+    {
+      "id": "page-detail-masthead",
+      "familyId": "masthead",
+      "term": "Page detail masthead",
+      "family": "Masthead",
+      "role": "module",
+      "section": "Navigation, site chrome, and utility modules",
+      "decision": "package",
+      "pattern": "masthead",
+      "purpose": "Introduces an individual detail page",
+      "parts": "Category, title, metadata, image or media",
+      "variants": "Blog, insight, news, people, podcast, or video"
+    },
+    {
+      "id": "page-banner",
+      "familyId": "page-banner",
+      "term": "Page banner",
+      "family": "Page banner",
+      "role": "module",
+      "section": "Navigation, site chrome, and utility modules",
+      "decision": "context-required",
+      "pattern": null,
+      "purpose": "Provides a compact page-level message or promotion",
+      "parts": "Message, image or color treatment, CTA, dismiss action",
+      "variants": "Informational, promotional, or alert"
+    },
+    {
+      "id": "sticky-reading-bar",
+      "familyId": "sticky-reading-bar",
+      "term": "Sticky reading bar",
+      "family": "Sticky reading bar",
+      "role": "module",
+      "section": "Navigation, site chrome, and utility modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Keeps article context or progress visible while reading",
+      "parts": "Progress indicator, title, share, or navigation controls",
+      "variants": "Sticky, desktop-only, or mobile-condensed"
+    },
+    {
+      "id": "vertical-indicator",
+      "familyId": "vertical-indicator",
+      "term": "Vertical indicator",
+      "family": "Vertical indicator",
+      "role": "module",
+      "section": "Navigation, site chrome, and utility modules",
+      "decision": "context-required",
+      "pattern": null,
+      "purpose": "Shows progress or active section within a long page",
+      "parts": "Section labels, active state, scroll tracking",
+      "variants": "Fixed rail, mobile hidden, or compact dots"
+    },
+    {
+      "id": "jump-links-menu",
+      "familyId": "in-page-navigation",
+      "term": "Jump links menu",
+      "family": "In-page navigation",
+      "role": "module",
+      "section": "Navigation, site chrome, and utility modules",
+      "decision": "package",
+      "pattern": "in-page-navigation",
+      "purpose": "Provides in-page navigation to major page sections",
+      "parts": "Section links, active state, scroll behavior",
+      "variants": "Horizontal, vertical, sticky, or mobile drawer"
+    },
+    {
+      "id": "back-to-top",
+      "familyId": "back-to-top",
+      "term": "Back to top",
+      "family": "Back to top",
+      "role": "module",
+      "section": "Navigation, site chrome, and utility modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Returns the user to the top of the current page",
+      "parts": "Trigger button and scroll behavior",
+      "variants": "Floating button or inline link"
+    },
+    {
+      "id": "footer",
+      "familyId": "footer",
+      "term": "Footer",
+      "family": "Footer",
+      "role": "module",
+      "section": "Navigation, site chrome, and utility modules",
+      "decision": "package",
+      "pattern": "footer",
+      "purpose": "Provides global navigation and supporting information",
+      "parts": "Navigation groups, contact details, legal links, social links",
+      "variants": "Full footer, compact footer, or campaign footer"
+    },
+    {
+      "id": "footer-form",
+      "familyId": "form",
+      "term": "Footer form",
+      "family": "Form",
+      "role": "module",
+      "section": "Navigation, site chrome, and utility modules",
+      "decision": "package",
+      "pattern": "form",
+      "purpose": "Captures a global subscription or contact action",
+      "parts": "Heading, fields, consent, confirmation",
+      "variants": "Global, page override, or disabled"
+    },
+    {
+      "id": "disclaimer-modal",
+      "familyId": "modal",
+      "term": "Disclaimer modal",
+      "family": "Modal",
+      "role": "module",
+      "section": "Navigation, site chrome, and utility modules",
+      "decision": "package",
+      "pattern": "modal",
+      "purpose": "Displays legal or contextual disclaimer content",
+      "parts": "Trigger, modal heading, body copy, close action",
+      "variants": "Global, link disclaimer, or content-specific"
+    },
+    {
+      "id": "html-sitemap",
+      "familyId": "html-sitemap",
+      "term": "HTML sitemap",
+      "family": "HTML sitemap",
+      "role": "module",
+      "section": "Navigation, site chrome, and utility modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Presents a crawlable or user-facing site index",
+      "parts": "Section headings, nested links, utility links",
+      "variants": "Generated, curated, or filtered"
+    },
+    {
+      "id": "xml-sitemap",
+      "familyId": "xml-sitemap",
+      "term": "XML sitemap",
+      "family": "XML sitemap",
+      "role": "platform-utility",
+      "section": "Navigation, site chrome, and utility modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Provides machine-readable URL discovery for search engines",
+      "parts": "Sitemap index or URL set",
+      "variants": "Single sitemap, index, or segmented sitemap"
+    },
+    {
+      "id": "redirect-manager",
+      "familyId": "redirect-manager",
+      "term": "Redirect manager",
+      "family": "Redirect manager",
+      "role": "platform-utility",
+      "section": "Navigation, site chrome, and utility modules",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Manages legacy-to-current URL redirects during migration",
+      "parts": "Source URL, destination URL, status, validation",
+      "variants": "Bulk import, manual entry, or extension-aware"
+    },
+    {
+      "id": "curriculum",
+      "familyId": "curriculum",
+      "term": "Curriculum",
+      "family": "Curriculum",
+      "role": "module",
+      "section": "Domain-specific modules that recur across projects",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Presents a structured program or course curriculum",
+      "parts": "Modules, course titles, descriptions, credits, part numbers",
+      "variants": "Table, accordion, or grouped list"
+    },
+    {
+      "id": "module-descriptions",
+      "familyId": "module-descriptions",
+      "term": "Module descriptions",
+      "family": "Module descriptions",
+      "role": "module",
+      "section": "Domain-specific modules that recur across projects",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Explains a curated set of academic or program modules",
+      "parts": "Module heading, description, optional link",
+      "variants": "Vertical list, cards, or expandable items"
+    },
+    {
+      "id": "faculty-row",
+      "familyId": "faculty-row",
+      "term": "Faculty row",
+      "family": "Faculty row",
+      "role": "module",
+      "section": "Domain-specific modules that recur across projects",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Highlights faculty orinstructors associated with a program",
+      "parts": "Person cards, name, title, image, link",
+      "variants": "Row, grid, or carousel"
+    },
+    {
+      "id": "related-programs",
+      "familyId": "related-programs",
+      "term": "Related programs",
+      "family": "Related programs",
+      "role": "module",
+      "section": "Domain-specific modules that recur across projects",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Connects a program to related programs or areas of study",
+      "parts": "Program cards, titles, summaries, links",
+      "variants": "Grid, list, or carousel"
+    },
+    {
+      "id": "news-row",
+      "familyId": "news-row",
+      "term": "News row",
+      "family": "News row",
+      "role": "module",
+      "section": "Domain-specific modules that recur across projects",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Presents a compact row of news content",
+      "parts": "News cards, date, category, title, CTA",
+      "variants": "2 or 3 cards; row or carousel"
+    },
+    {
+      "id": "related-insights-row",
+      "familyId": "related-insights-row",
+      "term": "Related insights row",
+      "family": "Related insights row",
+      "role": "module",
+      "section": "Domain-specific modules that recur across projects",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Presents related insight cards in a compact section",
+      "parts": "Insight cards, category, title, metadata",
+      "variants": "Row, grid, or carousel"
+    },
+    {
+      "id": "property-card-list",
+      "familyId": "property-card-list",
+      "term": "Property card list",
+      "family": "Property card list",
+      "role": "module",
+      "section": "Domain-specific modules that recur across projects",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Presents properties, communities, or locations as cards",
+      "parts": "Image, name, location, metadata, CTA",
+      "variants": "Grid, list, or map-linked cards"
+    },
+    {
+      "id": "resources-and-articles",
+      "familyId": "resources-and-articles",
+      "term": "Resources and articles",
+      "family": "Resources and articles",
+      "role": "module",
+      "section": "Domain-specific modules that recur across projects",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Groups downloadable resources and editorial articles",
+      "parts": "Resource cards, article cards, filters, links",
+      "variants": "Grid, list, or tabbed collection"
+    },
+    {
+      "id": "newsletter-signup",
+      "familyId": "form",
+      "term": "Newsletter signup",
+      "family": "Form",
+      "role": "module",
+      "section": "Domain-specific modules that recur across projects",
+      "decision": "package",
+      "pattern": "form",
+      "purpose": "Captures newsletter subscription",
+      "parts": "Heading, email field, consent, confirmation",
+      "variants": "Inline, footer, banner, or modal"
+    },
+    {
+      "id": "interactive-map",
+      "familyId": "interactive-map",
+      "term": "Interactive map",
+      "family": "Interactive map",
+      "role": "module",
+      "section": "Domain-specific modules that recur across projects",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Displays locations or geographic relationships",
+      "parts": "Map, markers, filters, detail panel",
+      "variants": "Map-first, list-first, or split view"
+    },
+    {
+      "id": "lesson-listing",
+      "familyId": "lesson-listing",
+      "term": "Lesson listing",
+      "family": "Lesson listing",
+      "role": "module",
+      "section": "Domain-specific modules that recur across projects",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Helps users browse and filter lessons or activities",
+      "parts": "Hero, filters, result count, sort, result cards",
+      "variants": "Searchable, date-filtered, or category-filtered"
+    },
+    {
+      "id": "pricing-cards",
+      "familyId": "pricing-cards",
+      "term": "Pricing cards",
+      "family": "Pricing cards",
+      "role": "module",
+      "section": "Domain-specific modules that recur across projects",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Compares plans, packages, or product tiers",
+      "parts": "Plan name, price, features, CTA, highlight state",
+      "variants": "2 or 3 columns; highlighted plan or toggle"
+    },
+    {
+      "id": "solution-cards",
+      "familyId": "solution-cards",
+      "term": "Solution cards",
+      "family": "Solution cards",
+      "role": "module",
+      "section": "Domain-specific modules that recur across projects",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Presents products, platforms, or solution areas",
+      "parts": "Icon or image, title, summary, CTA",
+      "variants": "Grid, carousel, or highlighted card"
+    },
+    {
+      "id": "solution-awards",
+      "familyId": "solution-awards",
+      "term": "Solution awards",
+      "family": "Solution awards",
+      "role": "module",
+      "section": "Domain-specific modules that recur across projects",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Highlights awards, recognitions, or certifications",
+      "parts": "Award logo, title, issuer, year, link",
+      "variants": "Row, grid, or carousel"
+    },
+    {
+      "id": "solution-experience",
+      "familyId": "solution-experience",
+      "term": "Solution experience",
+      "family": "Solution experience",
+      "role": "module",
+      "section": "Domain-specific modules that recur across projects",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Describes a solution through a structured experience section",
+      "parts": "Heading, copy, media, proof points, CTA",
+      "variants": "Media/text, cards, tabs, or full-width"
+    },
+    {
+      "id": "solution-team-list",
+      "familyId": "solution-team-list",
+      "term": "Solution team list",
+      "family": "Solution team list",
+      "role": "module",
+      "section": "Domain-specific modules that recur across projects",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Highlights the people associated with a solution",
+      "parts": "Person cards, role, practice, link",
+      "variants": "Row, grid, or carousel"
+    },
+    {
+      "id": "team-spotlight",
+      "familyId": "team-spotlight",
+      "term": "Team spotlight",
+      "family": "Team spotlight",
+      "role": "module",
+      "section": "Domain-specific modules that recur across projects",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Combines a featured editorial block with a people carousel",
+      "parts": "Eyebrow, heading, body, image, people cards, controls",
+      "variants": "Static row, marquee, or timed carousel"
+    },
+    {
+      "id": "podcast-detail",
+      "familyId": "podcast-detail",
+      "term": "Podcast detail",
+      "family": "Podcast detail",
+      "role": "page-type",
+      "section": "Domain-specific modules that recur across projects",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Presents a podcast episode or series detail page",
+      "parts": "Episode title, player, description, transcript, metadata",
+      "variants": "Episode detail, series listing, or audio callout"
+    },
+    {
+      "id": "podcast-player",
+      "familyId": "podcast-player",
+      "term": "Podcast player",
+      "family": "Podcast player",
+      "role": "module",
+      "section": "Domain-specific modules that recur across projects",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Plays an audio episode in context",
+      "parts": "Audio controls, title, duration, transcript link",
+      "variants": "Inline player, sticky player, or detail-page player"
+    },
+    {
+      "id": "datepicker",
+      "familyId": "datepicker",
+      "term": "Datepicker",
+      "family": "Datepicker",
+      "role": "primitive",
+      "section": "Lower-level UI components",
+      "decision": "package",
+      "pattern": "datepicker",
+      "purpose": "Selects a date or date range",
+      "parts": "Input, calendar, selected state, validation",
+      "variants": "Single date, range, constrained dates"
+    },
+    {
+      "id": "text-input",
+      "familyId": "text-input",
+      "term": "Text input",
+      "family": "Text input",
+      "role": "primitive",
+      "section": "Lower-level UI components",
+      "decision": "package",
+      "pattern": "text-input",
+      "purpose": "Collects a short text value",
+      "parts": "Label, input, hint, error state",
+      "variants": "Search, email, phone, or general text"
+    },
+    {
+      "id": "segmented-control",
+      "familyId": "segmented-control",
+      "term": "Segmented control",
+      "family": "Segmented control",
+      "role": "primitive",
+      "section": "Lower-level UI components",
+      "decision": "package",
+      "pattern": "segmented-control",
+      "purpose": "Switches between a small set of mutually exclusive options",
+      "parts": "Option labels, selected state, keyboard behavior",
+      "variants": "2–4 options; compact or full-width"
+    },
+    {
+      "id": "toggle",
+      "familyId": "toggle",
+      "term": "Toggle",
+      "family": "Toggle",
+      "role": "primitive",
+      "section": "Lower-level UI components",
+      "decision": "package",
+      "pattern": "toggle",
+      "purpose": "Turns a setting or filter on or off",
+      "parts": "Label, switch, selected state",
+      "variants": "Inline, stacked, or disabled"
+    },
+    {
+      "id": "pagination",
+      "familyId": "pagination",
+      "term": "Pagination",
+      "family": "Pagination",
+      "role": "primitive",
+      "section": "Lower-level UI components",
+      "decision": "package",
+      "pattern": "pagination",
+      "purpose": "Navigates between result pages",
+      "parts": "Page numbers, previous/next, result count",
+      "variants": "Numbered, load more, or infinite scroll"
+    },
+    {
+      "id": "filter-panel",
+      "familyId": "filter",
+      "term": "Filter panel",
+      "family": "Filter",
+      "role": "primitive",
+      "section": "Lower-level UI components",
+      "decision": "package",
+      "pattern": "filter",
+      "purpose": "Exposes filters for a listing or search module",
+      "parts": "Facets, checkboxes, radios, dropdowns, clear action",
+      "variants": "Sidebar, drawer, accordion, or inline"
+    },
+    {
+      "id": "result-card",
+      "familyId": "card",
+      "term": "Result card",
+      "family": "Card",
+      "role": "primitive",
+      "section": "Lower-level UI components",
+      "decision": "package",
+      "pattern": "card",
+      "purpose": "Represents one item inside a listing",
+      "parts": "Image, label, title, description, metadata, link",
+      "variants": "Blog, event, person, publication, video, or search"
+    },
+    {
+      "id": "content-card",
+      "familyId": "card",
+      "term": "Content card",
+      "family": "Card",
+      "role": "primitive",
+      "section": "Lower-level UI components",
+      "decision": "package",
+      "pattern": "card",
+      "purpose": "Represents a general editorial or promotional item",
+      "parts": "Image, eyebrow, heading, summary, CTA",
+      "variants": "Image-led, text-led, horizontal, or compact"
+    },
+    {
+      "id": "stat-card",
+      "familyId": "stat",
+      "term": "Stat card",
+      "family": "Stat",
+      "role": "primitive",
+      "section": "Lower-level UI components",
+      "decision": "package",
+      "pattern": "stat",
+      "purpose": "Represents one metric inside a stat group",
+      "parts": "Eyebrow, value, note",
+      "variants": "Compact, large, or theme variant"
+    },
+    {
+      "id": "quote-card",
+      "familyId": "quote",
+      "term": "Quote card",
+      "family": "Quote",
+      "role": "primitive",
+      "section": "Lower-level UI components",
+      "decision": "package",
+      "pattern": "quote",
+      "purpose": "Represents one quote inside a quote group",
+      "parts": "Quote, author, role, logo or image",
+      "variants": "Compact, large, or media quote"
+    },
+    {
+      "id": "modal",
+      "familyId": "modal",
+      "term": "Modal",
+      "family": "Modal",
+      "role": "primitive",
+      "section": "Lower-level UI components",
+      "decision": "package",
+      "pattern": "modal",
+      "purpose": "Presents focused content above the current page",
+      "parts": "Dialog, heading, body, close action",
+      "variants": "Video, dictionary, people bio, or form"
+    },
+    {
+      "id": "alert",
+      "familyId": "alert",
+      "term": "Alert",
+      "family": "Alert",
+      "role": "primitive",
+      "section": "Lower-level UI components",
+      "decision": "package",
+      "pattern": "alert",
+      "purpose": "Communicates a blocking, warning, or informational state",
+      "parts": "Message, icon, optional action",
+      "variants": "Inline, banner, error, or off-sale state"
+    },
+    {
+      "id": "empty-state",
+      "familyId": "empty-state",
+      "term": "Empty state",
+      "family": "Empty state",
+      "role": "primitive",
+      "section": "Lower-level UI components",
+      "decision": "package",
+      "pattern": "empty-state",
+      "purpose": "Explains that a listing or data set has no results",
+      "parts": "Message, optional illustration, reset action",
+      "variants": "Search, filtered listing, or form state"
+    },
+    {
+      "id": "process-list",
+      "familyId": "process-list",
+      "term": "Process list",
+      "family": "Process list",
+      "role": "module",
+      "section": "Standard additions (approved 2026-10-31)",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Explains an ordered sequence of steps (\"How it works\")",
+      "parts": "Step number or marker, heading, description, optional icon or media",
+      "variants": "Vertical, horizontal, numbered or iconic"
+    },
+    {
+      "id": "cookie-banner",
+      "familyId": "cookie-banner",
+      "term": "Cookie banner",
+      "family": "Cookie banner",
+      "role": "module",
+      "section": "Standard additions (approved 2026-10-31)",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Requests or records consent for cookies and tracking",
+      "parts": "Message, policy link, accept/reject/manage actions",
+      "variants": "Bottom bar, modal, or corner card"
+    },
+    {
+      "id": "definition-list",
+      "familyId": "definition-list",
+      "term": "Definition list",
+      "family": "Definition list",
+      "role": "module",
+      "section": "Standard additions (approved 2026-10-31)",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Presents terms, labels or facts with their values",
+      "parts": "Term and description pairs, optional heading",
+      "variants": "Stacked, two-column, or bordered rows"
+    },
+    {
+      "id": "summary-list",
+      "familyId": "definition-list",
+      "term": "Summary list",
+      "family": "Definition list",
+      "role": "module",
+      "section": "Standard additions (approved 2026-10-31)",
+      "decision": "merge",
+      "pattern": null,
+      "purpose": "Summarizes key facts or answers as label and value rows",
+      "parts": "Row label, value, optional change action",
+      "variants": "Stacked or two-column"
+    },
+    {
+      "id": "tag-list",
+      "familyId": "tag-list",
+      "term": "Tag list",
+      "family": "Tag list",
+      "role": "module",
+      "section": "Standard additions (approved 2026-10-31)",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Groups topic or category labels for a page or item",
+      "parts": "Badge parts, optional heading, optional links",
+      "variants": "Inline row, wrapped group, or linked filters"
+    },
+    {
+      "id": "image-gallery",
+      "familyId": "image-gallery",
+      "term": "Image gallery",
+      "family": "Image gallery",
+      "role": "module",
+      "section": "Standard additions (approved 2026-10-31)",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Presents a curated set of images for browsing",
+      "parts": "Thumbnails, captions, optional lightbox or carousel controls",
+      "variants": "Grid, masonry, carousel, or lightbox-enabled"
+    },
+    {
+      "id": "figure",
+      "familyId": "figure",
+      "term": "Figure",
+      "family": "Figure",
+      "role": "primitive",
+      "section": "Standard additions (approved 2026-10-31)",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Presents one image with its caption or credit",
+      "parts": "Image, caption, optional credit",
+      "variants": "Inline, full-width, or floated"
+    },
+    {
+      "id": "language-selector",
+      "familyId": "language-selector",
+      "term": "Language selector",
+      "family": "Language selector",
+      "role": "module",
+      "section": "Standard additions (approved 2026-10-31)",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Switches the site or page language or region",
+      "parts": "Current language, available languages, links or menu",
+      "variants": "Inline links, dropdown, or utility bar item"
+    },
+    {
+      "id": "chart-embed",
+      "familyId": "chart-embed",
+      "term": "Chart embed",
+      "family": "Chart embed",
+      "role": "module",
+      "section": "Standard additions (approved 2026-10-31)",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Hosts a data visualization or chart",
+      "parts": "Chart root, title, source note, accessible summary or table",
+      "variants": "Inline chart, embedded tool, or image fallback"
+    },
+    {
+      "id": "audio-player",
+      "familyId": "audio-player",
+      "term": "Audio player",
+      "family": "Audio player",
+      "role": "module",
+      "section": "Standard additions (approved 2026-10-31)",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Plays an audio item in context",
+      "parts": "Audio controls, title, duration, optional transcript link",
+      "variants": "Inline, sticky, or detail-page player"
+    },
+    {
+      "id": "job-listing",
+      "familyId": "job-listing",
+      "term": "Job listing",
+      "family": "Job listing",
+      "role": "module",
+      "section": "Standard additions (approved 2026-10-31)",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Lists open roles with their key facts and links",
+      "parts": "Role title, location, team, posted date, link",
+      "variants": "Filterable list, grouped list, or cards"
+    },
+    {
+      "id": "social-links-bar",
+      "familyId": "social-links-bar",
+      "term": "Social links bar",
+      "family": "Social links bar",
+      "role": "module",
+      "section": "Standard additions (approved 2026-10-31)",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Groups links to social channels or sharing actions",
+      "parts": "Icon links, optional heading",
+      "variants": "Footer row, share row, or vertical rail"
+    },
+    {
+      "id": "sticky-cta-bar",
+      "familyId": "sticky-cta-bar",
+      "term": "Sticky CTA bar",
+      "family": "Sticky CTA bar",
+      "role": "module",
+      "section": "Standard additions (approved 2026-10-31)",
+      "decision": "standard",
+      "pattern": null,
+      "purpose": "Keeps one conversion action visible while reading",
+      "parts": "Prompt text, button, optional dismiss",
+      "variants": "Bottom bar, mobile only, or scroll-triggered"
+    }
+  ],
+  "aliases": [
+    {
+      "alias": "Featured content carousel",
+      "destination": "**Content card carousel** with a featured-content variant",
+      "families": [
+        "Content card carousel"
+      ],
+      "mode": "conditional",
+      "condition": "Featured content is a variant of the card carousel; preserve its complete collection and controls."
+    },
+    {
+      "alias": "News cards container",
+      "destination": "**Content card grid** or **Content card carousel**, with News as the content type",
+      "families": [
+        "Content card grid",
+        "Content card carousel"
+      ],
+      "mode": "conditional",
+      "condition": "Select grid or carousel from the source behavior. News is the content type; retain curated/query/filter/result ownership."
+    },
+    {
+      "alias": "Topic accordion",
+      "destination": "**General accordion** with a topic-navigation variant; use **Topic explorer** when it owns taxonomy or query behavior",
+      "families": [
+        "Accordion",
+        "Topic explorer"
+      ],
+      "mode": "conditional",
+      "condition": "An expandable topic-navigation panel is Accordion. A taxonomy/query-owning experience remains Topic explorer."
+    },
+    {
+      "alias": "Topic links",
+      "destination": "**Link list** for general grouped links; use **Related links** for contextual links; use **Topic explorer** when taxonomy-driven",
+      "families": [
+        "Link list",
+        "Related links",
+        "Topic explorer"
+      ],
+      "mode": "conditional",
+      "condition": "General grouped destinations, contextual links and taxonomy-driven discovery remain distinct."
+    },
+    {
+      "alias": "S-Curve",
+      "destination": "50/50 media and text; retain S-curve as a recognized alias",
+      "families": [
+        "Media object",
+        "S-curve"
+      ],
+      "mode": "conditional",
+      "condition": "Single band versus authored sequence; never erase multiple-band ownership."
+    },
+    {
+      "alias": "Media object",
+      "destination": "50/50 media and text, when the pattern is an image/text pair",
+      "families": [
+        "Media object"
+      ],
+      "mode": "equivalent",
+      "condition": "The supplied image/text-pair condition matches the pinned Media object."
+    },
+    {
+      "alias": "Meet our team",
+      "destination": "People listing",
+      "families": [
+        "People listing"
+      ],
+      "mode": "equivalent",
+      "condition": "Retain the supplied alias under its matching source composition."
+    },
+    {
+      "alias": "News publications",
+      "destination": "Publication listing",
+      "families": [
+        "Publication listing"
+      ],
+      "mode": "equivalent",
+      "condition": "Retain the supplied alias under its matching source composition."
+    },
+    {
+      "alias": "Explore",
+      "destination": "Topic explorer",
+      "families": [
+        "Topic explorer"
+      ],
+      "mode": "equivalent",
+      "condition": "Retain the supplied alias under its matching source composition."
+    },
+    {
+      "alias": "Explore tabs",
+      "destination": "Horizontal tabs or topic explorer, depending on the parent experience",
+      "families": [
+        "Tabs",
+        "Topic explorer"
+      ],
+      "mode": "conditional",
+      "condition": "A panel switcher versus the larger topic-discovery experience."
+    },
+    {
+      "alias": "Explore topic accordion",
+      "destination": "General accordion with a topic-navigation variant; use Topic explorer when taxonomy-driven",
+      "families": [
+        "Accordion",
+        "Topic explorer"
+      ],
+      "mode": "conditional",
+      "condition": "Use the expandable topic-navigation variant of Accordion; retain Topic explorer when the parent owns taxonomy or query behavior."
+    },
+    {
+      "alias": "Explore topic links",
+      "destination": "Link list or Related links; use Topic explorer when taxonomy-driven",
+      "families": [
+        "Link list",
+        "Related links",
+        "Topic explorer"
+      ],
+      "mode": "conditional",
+      "condition": "Grouped general links, contextual related links and taxonomy-driven topic exploration remain separate ownership/function choices."
+    },
+    {
+      "alias": "Featured carousel",
+      "destination": "Content card carousel with a featured-content variant",
+      "families": [
+        "Content card carousel"
+      ],
+      "mode": "equivalent",
+      "condition": "Retain featured editorial/event/publication/video/mixed content as a Content card carousel variant and preserve controls, pagination and card contents."
+    },
+    {
+      "alias": "Related insights carousel",
+      "destination": "Related insights carousel",
+      "families": [
+        "Related insights carousel"
+      ],
+      "mode": "equivalent",
+      "condition": "Retain the supplied alias under its matching source composition."
+    },
+    {
+      "alias": "Build links callout",
+      "destination": "Callout",
+      "families": [
+        "Content callout"
+      ],
+      "mode": "equivalent",
+      "condition": "Retain the supplied alias under its matching source composition."
+    },
+    {
+      "alias": "Generic callout",
+      "destination": "Callout",
+      "families": [
+        "Content callout"
+      ],
+      "mode": "equivalent",
+      "condition": "Retain the supplied alias under its matching source composition."
+    },
+    {
+      "alias": "Rich text callout",
+      "destination": "Callout",
+      "families": [
+        "Content callout"
+      ],
+      "mode": "equivalent",
+      "condition": "Retain the supplied alias under its matching source composition."
+    },
+    {
+      "alias": "Side form",
+      "destination": "Contact form or form container, depending on whether it owns the form",
+      "families": [
+        "Form",
+        "Form container"
+      ],
+      "mode": "conditional",
+      "condition": "A form owner versus a wrapper/composition of a separate form."
+    },
+    {
+      "alias": "Search results module",
+      "destination": "Search results",
+      "families": [
+        "Search results"
+      ],
+      "mode": "equivalent",
+      "condition": "Retain the supplied alias under its matching source composition."
+    },
+    {
+      "alias": "Card listing",
+      "destination": "Filtered listing, when it owns filters and query state",
+      "families": [
+        "Filtered listing"
+      ],
+      "mode": "conditional",
+      "condition": "Only when it owns filters and query state; a curated card collection is not a filtered listing."
+    },
+    {
+      "alias": "News and insights cards",
+      "destination": "Content card grid/carousel for news; Insights card stack for insight-specific layouts",
+      "families": [
+        "Content card grid",
+        "Content card carousel",
+        "Insights card stack"
+      ],
+      "mode": "conditional",
+      "condition": "News is the content type for a grid or carousel collection; retain Insights card stack for insight-specific layouts and preserve query/filter ownership."
+    },
+    {
+      "alias": "Generic text cards",
+      "destination": "Generic text card grid",
+      "families": [
+        "Generic text card grid"
+      ],
+      "mode": "equivalent",
+      "condition": "Retain the supplied alias under its matching source composition."
+    },
+    {
+      "alias": "Image cards",
+      "destination": "Image card grid",
+      "families": [
+        "Image card grid"
+      ],
+      "mode": "equivalent",
+      "condition": "Retain the supplied alias under its matching source composition."
+    },
+    {
+      "alias": "Stats cards container",
+      "destination": "Stat card row or stats highlights row, depending on count and layout",
+      "families": [
+        "Statistics collection"
+      ],
+      "mode": "equivalent",
+      "condition": "Both resolve to Statistics collection; retain count/layout/highlight differences as variants."
+    },
+    {
+      "alias": "Detail table of contents",
+      "destination": "Jump links menu or detail table of contents",
+      "families": [
+        "In-page navigation"
+      ],
+      "mode": "equivalent",
+      "condition": "Both resolve to In-page navigation with same-document section links and tracking."
+    },
+    {
+      "alias": "About author module",
+      "destination": "About author",
+      "families": [
+        "About author"
+      ],
+      "mode": "equivalent",
+      "condition": "Retain the supplied alias under its matching source composition."
+    },
+    {
+      "alias": "Breadcrumb and share",
+      "destination": "Breadcrumbs plus Share and print",
+      "families": [
+        "Breadcrumbs",
+        "Share and print"
+      ],
+      "mode": "composition",
+      "condition": "Two identities, not an alias to one owner; retain their physical parentage and separate controls."
+    },
+    {
+      "alias": "Globals",
+      "destination": "Site chrome and utility modules",
+      "families": [
+        "No leaf identity"
+      ],
+      "mode": "category",
+      "condition": "Site chrome/utility category; never a leaf module name."
+    },
+    {
+      "alias": "Modules",
+      "destination": "Page-content module family; do not use as a leaf-module name",
+      "families": [
+        "No leaf identity"
+      ],
+      "mode": "category",
+      "condition": "Page-content category; never a leaf module name."
+    },
+    {
+      "alias": "Build module",
+      "destination": "Flexible content area or flexible container, depending on implementation",
+      "families": [
+        "Flexible content area",
+        "Flexible container"
+      ],
+      "mode": "conditional",
+      "condition": "Determine author-composed content area versus a layout/child-module grouping contract."
+    },
+    {
+      "alias": "Startup dictionary",
+      "destination": "Dictionary",
+      "families": [
+        "Dictionary"
+      ],
+      "mode": "equivalent",
+      "condition": "Retain the supplied alias under its matching source composition."
+    },
+    {
+      "alias": "XML sitemap module",
+      "destination": "XML sitemap; generally a platform utility rather than a page module",
+      "families": [
+        "XML sitemap"
+      ],
+      "mode": "equivalent",
+      "condition": "Machine-readable platform utility, not a screenshot/page-module owner."
+    },
+    {
+      "alias": "Step indicator",
+      "destination": "Progress indicator",
+      "families": [
+        "Progress indicator"
+      ],
+      "mode": "equivalent",
+      "condition": "A step indicator that shows progress through a flow is the package Progress indicator; an editorial numbered sequence is Process list."
+    },
+    {
+      "alias": "Timeline",
+      "destination": "Progress indicator",
+      "families": [
+        "Progress indicator"
+      ],
+      "mode": "equivalent",
+      "condition": "Already a package alias; retained here so the project vocabulary lists it."
+    },
+    {
+      "alias": "Site alert",
+      "destination": "Alert",
+      "families": [
+        "Alert"
+      ],
+      "mode": "equivalent",
+      "condition": "A site-wide emergency or closure message is an Alert in site chrome, not a promotional Announcement bar."
+    },
+    {
+      "alias": "Summary box",
+      "destination": "Content callout",
+      "families": [
+        "Content callout"
+      ],
+      "mode": "equivalent",
+      "condition": "A key-facts panel inside editorial content; never overrides the package Callout alias."
+    },
+    {
+      "alias": "Callout box",
+      "destination": "Content callout",
+      "families": [
+        "Content callout"
+      ],
+      "mode": "equivalent",
+      "condition": "As Summary box."
+    },
+    {
+      "alias": "Back link",
+      "destination": "Link",
+      "families": [
+        "Link"
+      ],
+      "mode": "equivalent",
+      "condition": "A single navigational link; not an independent owner."
+    },
+    {
+      "alias": "Data table",
+      "destination": "Table",
+      "families": [
+        "Table"
+      ],
+      "mode": "equivalent",
+      "condition": "Tabular data such as tuition, pricing or specifications."
+    },
+    {
+      "alias": "Table of contents",
+      "destination": "In-page navigation",
+      "families": [
+        "In-page navigation"
+      ],
+      "mode": "equivalent",
+      "condition": "Same-document section links with tracking."
+    },
+    {
+      "alias": "Account menu",
+      "destination": "Navigation",
+      "families": [
+        "Navigation",
+        "Dropdown menu"
+      ],
+      "mode": "conditional",
+      "condition": "Navigation when it carries site destinations; Dropdown menu when it only lists account actions."
+    }
+  ]
+}
