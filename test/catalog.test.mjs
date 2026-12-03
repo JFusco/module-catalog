@@ -44,3 +44,10 @@ test('the public catalog matches its exported JSON Schema', async () => {
   const validate = new Ajv({ strict: true }).compile(schema);
   assert.ok(validate(catalog), JSON.stringify(validate.errors));
 });
+
+test('release notifications use the shared package event', async () => {
+  const { releasePayload } = await import('../scripts/notify-pin-courier.cjs');
+  const event = releasePayload({publisher: 'JFusco/module-catalog', name: 'module-catalog', version: '1.0.0', revision: 'fixture'});
+  assert.equal(event.event_type, 'package-released');
+  assert.equal(event.client_payload.package, 'module-catalog');
+});

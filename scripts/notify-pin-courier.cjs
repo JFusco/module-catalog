@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const { execFileSync } = require('node:child_process');
 
 function releasePayload({ publisher, name, version, revision }) {
-  return { event_type: 'module-catalog-released', client_payload: {
+  return { event_type: 'package-released', client_payload: {
     publisher, package: name, version, revision,
     release_url: `https://github.com/${publisher}/releases/tag/v${version}`,
   } };
