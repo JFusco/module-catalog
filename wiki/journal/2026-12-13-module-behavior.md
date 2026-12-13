@@ -1,8 +1,8 @@
 ---
 topics: [module-identities]
 plans: [2026-12-13-verify-behavior-across-existing-module-families-418a787c56.md]
-issue: 'https://github.com/JFusco/module-catalog/issues/33'
-issues: ['https://github.com/JFusco/module-catalog/issues/33']
+issue: 'https://github.com/jfusco/module-catalog/issues/33'
+issues: ['https://github.com/jfusco/module-catalog/issues/33']
 ---
 
 # Family behavior in lookup
