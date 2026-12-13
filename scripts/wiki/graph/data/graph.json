@@ -2,12 +2,12 @@
   "version": 1,
   "wikiRoot": "wiki",
   "counts": {
-    "nodes": 27,
-    "edges": 28,
+    "nodes": 29,
+    "edges": 32,
     "byType": {
       "index": 3,
-      "journal": 16,
-      "plan": 6,
+      "journal": 17,
+      "plan": 7,
       "topic": 2
     }
   },
@@ -39,8 +39,8 @@
       ],
       "bytes": 459,
       "degree": 2,
-      "x": 0.893633,
-      "y": 0.448799,
+      "x": 0.907575,
+      "y": 0.419889,
       "size": 8
     },
     {
@@ -58,8 +58,8 @@
       ],
       "bytes": 833,
       "degree": 2,
-      "x": 0.766044,
-      "y": 0.642788,
+      "x": 0.796093,
+      "y": 0.605174,
       "size": 8
     },
     {
@@ -77,8 +77,8 @@
       ],
       "bytes": 433,
       "degree": 0,
-      "x": 0.597159,
-      "y": 0.802123,
+      "x": 0.647386,
+      "y": 0.762162,
       "size": 8
     },
     {
@@ -96,8 +96,8 @@
       ],
       "bytes": 495,
       "degree": 0,
-      "x": 0.39608,
-      "y": 0.918216,
+      "x": 0.468408,
+      "y": 0.883512,
       "size": 8
     },
     {
@@ -115,8 +115,8 @@
       ],
       "bytes": 385,
       "degree": 0,
-      "x": 0.173648,
-      "y": 0.984808,
+      "x": 0.267528,
+      "y": 0.96355,
       "size": 8
     },
     {
@@ -134,8 +134,8 @@
       ],
       "bytes": 448,
       "degree": 0,
-      "x": -0.058145,
-      "y": 0.998308,
+      "x": 0.054139,
+      "y": 0.998533,
       "size": 8
     },
     {
@@ -153,8 +153,8 @@
       ],
       "bytes": 438,
       "degree": 0,
-      "x": -0.286803,
-      "y": 0.95799,
+      "x": -0.161782,
+      "y": 0.986827,
       "size": 8
     },
     {
@@ -172,8 +172,8 @@
       ],
       "bytes": 428,
       "degree": 0,
-      "x": -0.5,
-      "y": 0.866025,
+      "x": -0.370138,
+      "y": 0.928977,
       "size": 8
     },
     {
@@ -191,8 +191,8 @@
       ],
       "bytes": 614,
       "degree": 0,
-      "x": -0.686242,
-      "y": 0.727374,
+      "x": -0.561187,
+      "y": 0.827689,
       "size": 8
     },
     {
@@ -210,8 +210,8 @@
       ],
       "bytes": 438,
       "degree": 0,
-      "x": -0.835488,
-      "y": 0.549509,
+      "x": -0.725995,
+      "y": 0.687699,
       "size": 8
     },
     {
@@ -229,8 +229,8 @@
       ],
       "bytes": 1100,
       "degree": 2,
-      "x": -0.939693,
-      "y": 0.34202,
+      "x": -0.856857,
+      "y": 0.515554,
       "size": 8
     },
     {
@@ -248,8 +248,8 @@
       ],
       "bytes": 603,
       "degree": 1,
-      "x": -0.993238,
-      "y": 0.116093,
+      "x": -0.947653,
+      "y": 0.319302,
       "size": 8
     },
     {
@@ -267,8 +267,8 @@
       ],
       "bytes": 951,
       "degree": 2,
-      "x": -0.993238,
-      "y": -0.116093,
+      "x": -0.994138,
+      "y": 0.108119,
       "size": 8
     },
     {
@@ -286,8 +286,8 @@
       ],
       "bytes": 672,
       "degree": 2,
-      "x": -0.939693,
-      "y": -0.34202,
+      "x": -0.994138,
+      "y": -0.108119,
       "size": 8
     },
     {
@@ -305,8 +305,8 @@
       ],
       "bytes": 388,
       "degree": 0,
-      "x": -0.835488,
-      "y": -0.549509,
+      "x": -0.947653,
+      "y": -0.319302,
       "size": 8
     },
     {
@@ -324,8 +324,27 @@
       ],
       "bytes": 573,
       "degree": 0,
-      "x": -0.686242,
-      "y": -0.727374,
+      "x": -0.856857,
+      "y": -0.515554,
+      "size": 8
+    },
+    {
+      "id": "wiki/journal/2026-12-13-recurring-family-checks.md",
+      "label": "Verify quote sequences, query outcomes and statistics",
+      "type": "journal",
+      "aliases": [],
+      "githubRefs": [
+        {
+          "repository": "jfusco/module-catalog",
+          "kind": "issue",
+          "number": 36,
+          "url": "https://github.com/jfusco/module-catalog/issues/36"
+        }
+      ],
+      "bytes": 1058,
+      "degree": 2,
+      "x": -0.725995,
+      "y": -0.687699,
       "size": 8
     },
     {
@@ -336,8 +355,8 @@
       "githubRefs": [],
       "bytes": 3440,
       "degree": 3,
-      "x": 0.973045,
-      "y": 0.230616,
+      "x": 0.976621,
+      "y": 0.21497,
       "size": 12
     },
     {
@@ -348,8 +367,8 @@
       "githubRefs": [],
       "bytes": 625,
       "degree": 3,
-      "x": -0.5,
-      "y": -0.866025,
+      "x": -0.561187,
+      "y": -0.827689,
       "size": 8
     },
     {
@@ -367,8 +386,8 @@
       ],
       "bytes": 987,
       "degree": 3,
-      "x": -0.286803,
-      "y": -0.95799,
+      "x": -0.370138,
+      "y": -0.928977,
       "size": 8
     },
     {
@@ -379,8 +398,8 @@
       "githubRefs": [],
       "bytes": 760,
       "degree": 2,
-      "x": -0.058145,
-      "y": -0.998308,
+      "x": -0.161782,
+      "y": -0.986827,
       "size": 8
     },
     {
@@ -398,8 +417,20 @@
       ],
       "bytes": 683,
       "degree": 3,
-      "x": 0.173648,
-      "y": -0.984808,
+      "x": 0.054139,
+      "y": -0.998533,
+      "size": 8
+    },
+    {
+      "id": "wiki/plans/2026-12-13-check-quotes-search-outcomes-and-grouped-metrics-ff9307c21b.md",
+      "label": "Check quotes, search outcomes and grouped metrics",
+      "type": "plan",
+      "aliases": [],
+      "githubRefs": [],
+      "bytes": 723,
+      "degree": 3,
+      "x": 0.267528,
+      "y": -0.96355,
       "size": 8
     },
     {
@@ -410,8 +441,8 @@
       "githubRefs": [],
       "bytes": 609,
       "degree": 3,
-      "x": 0.39608,
-      "y": -0.918216,
+      "x": 0.468408,
+      "y": -0.883512,
       "size": 8
     },
     {
@@ -422,8 +453,8 @@
       "githubRefs": [],
       "bytes": 636,
       "degree": 3,
-      "x": 0.597159,
-      "y": -0.802123,
+      "x": 0.647386,
+      "y": -0.762162,
       "size": 8
     },
     {
@@ -439,10 +470,10 @@
           "url": "https://github.com/jfusco/module-catalog/issues/12"
         }
       ],
-      "bytes": 2210,
-      "degree": 8,
-      "x": 0.766044,
-      "y": -0.642788,
+      "bytes": 2518,
+      "degree": 9,
+      "x": 0.796093,
+      "y": -0.605174,
       "size": 12
     },
     {
@@ -451,10 +482,10 @@
       "type": "topic",
       "aliases": [],
       "githubRefs": [],
-      "bytes": 2181,
-      "degree": 6,
-      "x": 0.893633,
-      "y": -0.448799,
+      "bytes": 2718,
+      "degree": 8,
+      "x": 0.907575,
+      "y": -0.419889,
       "size": 8
     },
     {
@@ -465,8 +496,8 @@
       "githubRefs": [],
       "bytes": 1137,
       "degree": 8,
-      "x": 0.973045,
-      "y": -0.230616,
+      "x": 0.976621,
+      "y": -0.21497,
       "size": 8
     }
   ],
@@ -477,6 +508,13 @@
       "target": "wiki/plans/2026-12-03-establish-the-shared-module-catalog-adc00f077f.md",
       "type": "link",
       "relation": "link"
+    },
+    {
+      "id": "09a2f087b919e5ef",
+      "source": "wiki/journal/2026-12-13-recurring-family-checks.md",
+      "target": "wiki/topics/module-identities.md",
+      "type": "topic",
+      "relation": "topic"
     },
     {
       "id": "0a1b78b78a5184a2",
@@ -512,6 +550,13 @@
       "target": "wiki/topics/module-identities.md",
       "type": "topic",
       "relation": "topic"
+    },
+    {
+      "id": "28bd30a6e792c4ae",
+      "source": "wiki/journal/2026-12-13-recurring-family-checks.md",
+      "target": "wiki/plans/2026-12-13-check-quotes-search-outcomes-and-grouped-metrics-ff9307c21b.md",
+      "type": "plan",
+      "relation": "plan"
     },
     {
       "id": "2963dfa9798d849c",
@@ -624,6 +669,20 @@
       "target": "wiki/plans/2026-12-03-replay-existing-module-catalog-releases-126e9adfba.md",
       "type": "plan",
       "relation": "plan"
+    },
+    {
+      "id": "bebca6e84301ebbf",
+      "source": "wiki/plans/INDEX.md",
+      "target": "wiki/plans/2026-12-13-check-quotes-search-outcomes-and-grouped-metrics-ff9307c21b.md",
+      "type": "link",
+      "relation": "link"
+    },
+    {
+      "id": "cfd337674884e949",
+      "source": "wiki/plans/2026-12-13-check-quotes-search-outcomes-and-grouped-metrics-ff9307c21b.md",
+      "target": "wiki/topics/module-identities.md",
+      "type": "topic",
+      "relation": "topic"
     },
     {
       "id": "d4bc9ce09ae8d134",

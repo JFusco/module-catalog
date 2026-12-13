@@ -28,3 +28,14 @@ Product discovery needs more context before it identifies a separate family.
 For a guided finder, distinguish steps from recommendation logic. Reuse the
 Wizard pattern for steps. Revisit a family when another independent example
 supports answer-dependent recommendations and a fallback beyond filtering.
+
+## Collections and search outcomes
+
+Stat card row carries the shared Statistics collection checks, including
+for Detail stats. A single stat card or quote does not own a collection.
+Keep the Testimonial carousel contract separate from generic card traversal
+because a quotation and its attribution must stay together.
+
+Search results owns the response to a query. A Search listing can display
+one region of that response. A list alone gives no evidence that the
+rendering can run a search or distinguish an empty result from a failure.

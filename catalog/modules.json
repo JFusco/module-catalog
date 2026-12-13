@@ -103,7 +103,13 @@
       "pattern": null,
       "purpose": "Communicates a small set of metrics or proof points",
       "parts": "Label, statistic, supporting note",
-      "variants": "2 or 3 cards; row or stacked column"
+      "variants": "2 or 3 cards; row or stacked column",
+      "capabilities": [
+        "statistic-value-label",
+        "statistic-layout-integrity"
+      ],
+      "acceptance": "Use two metrics with different labels. Include different units if supported. Reverse their source order and check each offered layout. Each value must stay with its label and any supplied unit, note and link destination. The family sets no fixed card count or mobile layout.",
+      "sourceUrl": "https://designsystem.harvardsites.harvard.edu/stats-cards"
     },
     {
       "id": "stats-highlights-row",
@@ -259,7 +265,13 @@
       "pattern": null,
       "purpose": "Presents multiple testimonials in a navigable sequence",
       "parts": "Quote cards, author details, controls",
-      "variants": "Slides per view; autoplay or manual navigation"
+      "variants": "Slides per view; autoplay or manual navigation",
+      "capabilities": [
+        "testimonial-attribution",
+        "testimonial-traversal"
+      ],
+      "acceptance": "Traverse more testimonials than fit in one view. Reach every quote in order and verify its supplied attribution and media at each step. Check both ends for the intended stop or wrap behavior. Looping, autoplay and specific controls are optional.",
+      "sourceUrl": "https://business.columbia.edu/website-guides/testimonial-carousel"
     },
     {
       "id": "quote-carousel",
@@ -648,7 +660,14 @@
       "pattern": null,
       "purpose": "Returns content matching a user query",
       "parts": "Search field, filters, applied filters, result cards, pagination",
-      "variants": "Global search, site search, or content-type-specific search"
+      "variants": "Global search, site search, or content-type-specific search",
+      "capabilities": [
+        "search-query-results",
+        "search-empty-state",
+        "search-failure-state"
+      ],
+      "acceptance": "Switch between queries with different known matches. Verify the current query determines the results. Try a query with no matches and simulate a failed request. Show distinct outcomes and never present stale matches as current. Where offered, check counts, filters and paging against the active query and result set.",
+      "sourceUrl": "https://digital.gov/guides/search/design"
     },
     {
       "id": "search-listing",
