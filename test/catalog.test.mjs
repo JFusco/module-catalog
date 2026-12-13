@@ -78,3 +78,26 @@ test('UI guidance and conditional or composite aliases do not grant ownership', 
   assert.deepEqual(lookup('FAQAccordion').families, ['Accordion']);
   assert.deepEqual(lookup('CTAWrapper').families, ['CTA wrapper']);
 });
+
+test('comparison selection owns the changing set and leaves static matrices separate', () => {
+  for (const term of ['ComparisonSelector', 'Comparison tray']) {
+    const match = lookup(term);
+    assert.deepEqual(match.families, ['Comparison selector']);
+    assert.deepEqual(match.requiredCapabilities, [
+      'comparison-selection', 'comparison-add-remove', 'comparison-duplicates', 'comparison-limits', 'comparison-handoff',
+    ]);
+  }
+  assert.deepEqual(lookup('Comparison table').families, []);
+  assert.deepEqual(lookup('Image comparison').families, ['Image comparison']);
+});
+
+test('native estimates require computation and recovery without changing embed requirements', () => {
+  for (const term of ['Calculator', 'Estimator', 'Calculator / estimator']) {
+    const match = lookup(term);
+    assert.deepEqual(match.families, ['Calculator']);
+    assert.deepEqual(match.requiredCapabilities, ['calculation-validation', 'calculation-execution', 'calculation-result']);
+  }
+  assert.deepEqual(lookup('Interactive embed').requiredCapabilities, []);
+  assert.deepEqual(lookup('Embedded calculator').families, ['Interactive embed']);
+  assert.deepEqual(lookup('Embedded calculator').requiredCapabilities, []);
+});

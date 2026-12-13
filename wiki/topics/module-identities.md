@@ -9,3 +9,22 @@ the minimum keys across the family, including merged names. One record carries
 the contract even when the family has several source terms. For example,
 Utility navigation inherits label and destination checks from Primary navigation.
 Optional controls remain conditional checks in the acceptance text.
+
+## Selection and calculation
+
+Comparison selector owns the changing selection, including duplicate and
+limit checks. The matrix can use UI Design Brain's `comparison-table`
+pattern. A static matrix has no selection owner. Calculator includes native
+estimators. The project owns the formula and examples. Keep externally hosted
+experiences under Interactive embed even if their labels mention estimates.
+
+Use Resources and articles for download collections, Image gallery for a
+mixed gallery with the same browsing behavior and Filtered listing with Table
+guidance for a searchable dataset. Revisit a dataset when it owns import and
+error recovery. A product listing with filters uses the same listing checks.
+A selector for a sellable combination uses Product variant selector.
+Product discovery needs more context before it identifies a separate family.
+
+For a guided finder, distinguish steps from recommendation logic. Reuse the
+Wizard pattern for steps. Revisit a family when another independent example
+supports answer-dependent recommendations and a fallback beyond filtering.
