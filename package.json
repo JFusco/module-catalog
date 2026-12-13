@@ -1,6 +1,6 @@
 {
   "name": "module-catalog",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Shared component and module names, ownership rules and rendering requirements for CMS site builders.",
   "type": "module",
   "private": false,

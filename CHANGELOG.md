@@ -1,3 +1,25 @@
+# Release 1.1.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **catalog:** expand module behavior and selection checks (#34) (`f920ab6`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- None.
+
 # Release 1.0.0
 
 ## Summary
