@@ -84,7 +84,13 @@
       "pattern": null,
       "purpose": "Presents cards in a horizontally navigable sequence",
       "parts": "Cards, previous/next controls, pagination indicators",
-      "variants": "Full bleed, contained, swipeable, or autoplay"
+      "variants": "Full bleed, contained, swipeable, or autoplay",
+      "capabilities": [
+        "ordered-cards",
+        "card-traversal"
+      ],
+      "acceptance": "Move through a set longer than the visible range and back. Reach each card in order and verify any card links and controls against their targets. Autoplay, looping and swipe are optional.",
+      "sourceUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/carousel/"
     },
     {
       "id": "stat-card-row",
@@ -565,7 +571,13 @@
       "pattern": null,
       "purpose": "Displays upcoming or past events",
       "parts": "Date, title, location, event type, filters, cards",
-      "variants": "Searchable, filterable, calendar-oriented, or load more"
+      "variants": "Searchable, filterable, calendar-oriented, or load more",
+      "capabilities": [
+        "event-identity",
+        "event-dates"
+      ],
+      "acceptance": "Show two events with different dates. Verify each title stays paired with its date and any venue or detail link when the order changes. Filters and calendar views are optional.",
+      "sourceUrl": "https://developers.google.com/search/docs/appearance/structured-data/event"
     },
     {
       "id": "event-listing-card-grid",
@@ -591,7 +603,13 @@
       "pattern": null,
       "purpose": "Helps users find people by role, practice, or location",
       "parts": "Search, filters, profile cards, pagination",
-      "variants": "Meet our team, directory, or filtered listing"
+      "variants": "Meet our team, directory, or filtered listing",
+      "capabilities": [
+        "person-identity",
+        "person-details"
+      ],
+      "acceptance": "Show two people with similar names. Verify each name and its supplied details stay together, including any profile link or photo. Search, facets and paging are optional.",
+      "sourceUrl": "https://developers.google.com/search/docs/appearance/structured-data/profile-page"
     },
     {
       "id": "people-tab-list",
@@ -656,7 +674,13 @@
       "pattern": null,
       "purpose": "Provides faceted search and filtered results",
       "parts": "Search input, filter panel, result count, cards, pagination",
-      "variants": "Card listing, list listing, taxonomy-filtered, or date-filtered"
+      "variants": "Card listing, list listing, taxonomy-filtered, or date-filtered",
+      "capabilities": [
+        "filter-state",
+        "filtered-results"
+      ],
+      "acceptance": "Apply and clear a filter. Check the selected criteria and matching items, including an empty result. Any displayed count must track the result set. Check pagination and URL state only where offered.",
+      "sourceUrl": "https://www.algolia.com/doc/guides/managing-results/refine-results/faceting/"
     },
     {
       "id": "topic-explorer",
@@ -1267,7 +1291,13 @@
       "pattern": "navigation",
       "purpose": "Provides the main site information architecture",
       "parts": "Multi-level links, active state, menu controls",
-      "variants": "Mega menu, flyout menu, or mobile accordion"
+      "variants": "Mega menu, flyout menu, or mobile accordion",
+      "capabilities": [
+        "navigation-labels",
+        "navigation-destinations"
+      ],
+      "acceptance": "Check each published label against its destination in every offered layout. Preserve grouping where present and verify any submenu controls expose the intended links. A drawer or submenu is optional.",
+      "sourceUrl": "https://www.w3.org/WAI/tutorials/menus/structure/"
     },
     {
       "id": "top-navigation-menu",
@@ -1969,7 +1999,13 @@
       "pattern": null,
       "purpose": "Presents a curated set of images for browsing",
       "parts": "Thumbnails, captions, optional lightbox or carousel controls",
-      "variants": "Grid, masonry, carousel, or lightbox-enabled"
+      "variants": "Grid, masonry, carousel, or lightbox-enabled",
+      "capabilities": [
+        "gallery-items",
+        "gallery-order"
+      ],
+      "acceptance": "Swap two supplied images in the input sequence and verify that both render in the new order, each retaining its own metadata and any caption or link. Check lightbox, video and slide controls only where present.",
+      "sourceUrl": "https://wordpress.org/documentation/article/gallery-block/"
     },
     {
       "id": "figure",
