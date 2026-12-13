@@ -70,6 +70,30 @@ for (const [term, required] of [
   });
 }
 
+for (const [family, terms, keys] of [
+  ['Testimonial carousel', ['QuoteCarousel'], ['testimonial-attribution', 'testimonial-traversal']],
+  ['Search results', ['SearchResults', 'Search results module'], ['search-query-results', 'search-empty-state', 'search-failure-state']],
+  ['Statistics collection', ['Stat card row', 'Stats highlights row', 'DetailStats', 'Stats cards container'],
+    ['statistic-value-label', 'statistic-layout-integrity']],
+]) {
+  test(`${family} shares a single behavior contract across its names`, () => {
+    const contracts = catalog.definitions.filter(row => row.family === family && row.capabilities);
+    assert.equal(contracts.length, 1);
+    assert.ok(contracts[0].sourceUrl && contracts[0].acceptance);
+    for (const name of [family, ...terms]) {
+      const match = lookup(name);
+      assert.deepEqual(match.families, [family], name);
+      assert.deepEqual(match.requiredCapabilities, keys, name);
+    }
+  });
+}
+
+test('a single item or result region does not inherit the enclosing module checks', () => {
+  for (const term of ['Testimonial', 'Quote card', 'Stat card', 'Result card', 'Search listing']) {
+    assert.deepEqual(lookup(term).requiredCapabilities, [], term);
+  }
+});
+
 test('UI guidance and conditional or composite aliases do not grant ownership', () => {
   for (const term of ['Data table', 'Banner', 'Card listing', 'Breadcrumb and share', 'XML sitemap']) {
     assert.deepEqual(lookup(term).families, [], term);
