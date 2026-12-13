@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import catalog from '../catalog/modules.json' with { type: 'json' };
+import { lookup } from '../lib/index.mjs';
 
 test('definitions have stable identities, named families and explicit ownership', () => {
   const ids = new Set();
@@ -21,7 +22,7 @@ test('definitions have stable identities, named families and explicit ownership'
 });
 
 test('the r02 seed retains the source definitions and conditional aliases', () => {
-  assert.equal(catalog.definitions.filter((row) => !row.sourceUrl).length, 158);
+  assert.equal(catalog.definitions.filter((row) => row.section !== 'Shared rendering families').length, 158);
   assert.equal(catalog.aliases.filter((row) => !row.sourceUrl).length, 41);
   assert.equal(catalog.definitions.find((row) => row.term === 'Stat card row').family, 'Statistics collection');
   assert.equal(catalog.aliases.find((row) => row.alias === 'S-Curve').mode, 'conditional');
@@ -50,4 +51,53 @@ test('release notifications use the shared package event', async () => {
   const event = releasePayload({publisher: 'JFusco/module-catalog', name: 'module-catalog', version: '1.0.0', revision: 'fixture'});
   assert.equal(event.event_type, 'package-released');
   assert.equal(event.client_payload.package, 'module-catalog');
+});
+
+for (const [term, required] of [
+  ['Filtered listing', ['filter-state', 'filtered-results']],
+  ['Content card carousel', ['ordered-cards', 'card-traversal']],
+  ['Image gallery', ['gallery-items', 'gallery-order']],
+  ['Event listing card grid', ['event-identity', 'event-dates']],
+  ['People listing', ['person-identity', 'person-details']],
+  ['Utility navigation', ['navigation-labels', 'navigation-destinations']],
+]) {
+  test(`${term} inherits only its family's minimum requirements`, () => {
+    const result = lookup(term);
+    assert.equal(result.families.length, 1);
+    assert.deepEqual(result.requiredCapabilities, required);
+    const contract = catalog.definitions.find(row => row.family === result.families[0] && row.capabilities);
+    assert.ok(contract?.acceptance && contract.sourceUrl);
+  });
+}
+
+test('UI guidance and conditional or composite aliases do not grant ownership', () => {
+  for (const term of ['Data table', 'Banner', 'Card listing', 'Breadcrumb and share', 'XML sitemap']) {
+    assert.deepEqual(lookup(term).families, [], term);
+    assert.deepEqual(lookup(term).requiredCapabilities, [], term);
+  }
+  assert.deepEqual(lookup('FAQAccordion').families, ['Accordion']);
+  assert.deepEqual(lookup('CTAWrapper').families, ['CTA wrapper']);
+});
+
+test('comparison selection owns the changing set and leaves static matrices separate', () => {
+  for (const term of ['ComparisonSelector', 'Comparison tray']) {
+    const match = lookup(term);
+    assert.deepEqual(match.families, ['Comparison selector']);
+    assert.deepEqual(match.requiredCapabilities, [
+      'comparison-selection', 'comparison-add-remove', 'comparison-duplicates', 'comparison-limits', 'comparison-handoff',
+    ]);
+  }
+  assert.deepEqual(lookup('Comparison table').families, []);
+  assert.deepEqual(lookup('Image comparison').families, ['Image comparison']);
+});
+
+test('native estimates require computation and recovery without changing embed requirements', () => {
+  for (const term of ['Calculator', 'Estimator', 'Calculator / estimator']) {
+    const match = lookup(term);
+    assert.deepEqual(match.families, ['Calculator']);
+    assert.deepEqual(match.requiredCapabilities, ['calculation-validation', 'calculation-execution', 'calculation-result']);
+  }
+  assert.deepEqual(lookup('Interactive embed').requiredCapabilities, []);
+  assert.deepEqual(lookup('Embedded calculator').families, ['Interactive embed']);
+  assert.deepEqual(lookup('Embedded calculator').requiredCapabilities, []);
 });

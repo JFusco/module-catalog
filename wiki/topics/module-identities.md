@@ -2,4 +2,29 @@
 
 The catalog supplies reusable family identities to site builders. A native CMS adapter qualifies the registered rendering on the selected target. Canonical UI pattern guidance belongs to UI Design Brain. Native field values and SDK operations belong to CMS Field Vocabulary.
 
-The original 158 definitions and 41 aliases retain their roles and conditions. Six additional families cover image comparison, location search, PDF viewing, product variant selection, step-by-step navigation and task completion. Each addition has a primary reference and a behavior that can be checked in a target build. The [catalog](../../catalog/modules.json) holds the current records.
+The original 158 definitions and 41 aliases retain their roles and conditions. The eight additional families are Image comparison, Location finder, PDF viewer, Product variant selector, Step by step navigation, Task list, Comparison selector and Calculator. Each addition has a primary reference and a behavior that can be checked in a target build. The [catalog](../../catalog/modules.json) holds the current records.
+
+A behavior belongs to the family when every variant needs it. Lookup collects
+the minimum keys across the family, including merged names. One record carries
+the contract even when the family has several source terms. For example,
+Utility navigation inherits label and destination checks from Primary navigation.
+Optional controls remain conditional checks in the acceptance text.
+
+## Selection and calculation
+
+Comparison selector owns the changing selection, including duplicate and
+limit checks. The matrix can use UI Design Brain's `comparison-table`
+pattern. A static matrix has no selection owner. Calculator includes native
+estimators. The project owns the formula and examples. Keep externally hosted
+experiences under Interactive embed even if their labels mention estimates.
+
+Use Resources and articles for download collections, Image gallery for a
+mixed gallery with the same browsing behavior and Filtered listing with Table
+guidance for a searchable dataset. Revisit a dataset when it owns import and
+error recovery. A product listing with filters uses the same listing checks.
+A selector for a sellable combination uses Product variant selector.
+Product discovery needs more context before it identifies a separate family.
+
+For a guided finder, distinguish steps from recommendation logic. Reuse the
+Wizard pattern for steps. Revisit a family when another independent example
+supports answer-dependent recommendations and a fallback beyond filtering.
