@@ -1,8 +1,8 @@
 ---
 topics: [module-identities]
 plans: [2026-12-13-distinguish-interactive-selection-and-calculation-bc16814aab.md]
-issue: 'https://github.com/JFusco/module-catalog/issues/33'
-issues: ['https://github.com/JFusco/module-catalog/issues/33']
+issue: 'https://github.com/jfusco/module-catalog/issues/33'
+issues: ['https://github.com/jfusco/module-catalog/issues/33']
 ---
 
 # Selection and calculation need their own checks
