@@ -6,10 +6,7 @@
   "5": "Wiki Graph Viewer UI",
   "6": "Plan Discovery",
   "7": "Frontmatter Parsing and Merge Sync",
-  "8": "GitHub Reference Parsing",
   "9": "Merge Reconciliation and Packaging",
-  "10": "Semantic Release Notes",
-  "11": "PR Body Validation",
   "12": "Module Catalog CLI",
   "14": "Graph Route Finding"
 }
