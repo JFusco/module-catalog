@@ -1,3 +1,26 @@
+# Release 1.2.1
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 2 fixes, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- **release:** coordinate npm and automated merges (`176b250`)
+- **release:** verify the queued successor (`d059249`)
+
+## Other changes
+
+- None.
+
 # Release 1.2.0
 
 ## Summary
