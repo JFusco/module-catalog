@@ -11,7 +11,7 @@ Dependabot alert 2 ([GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr
 
 ## What changed
 
-`pnpm-workspace.yaml` now overrides `glob@>=13.0.5 <14.0.6` to `^14.0.6`, which resolves `glob@14.0.9`. The override covers only the vulnerable range. Updating the parent instead would mean moving to `sigstore@5`. That version requires Node `^22.22.2 || ^24.15.0 || >=26.0.0`, while this repository supports Node 24.14.0. `cacache@21.0.2` declares `glob ^14.0.3` and calls glob the same way, so `cacache@20` with glob 14 is a known-compatible pairing.
+`pnpm-workspace.yaml` overrides glob to `^14.0.6`, which resolves `glob@14.0.9`. This branch first added an override scoped to `glob@>=13.0.5 <14.0.6`. While it was in review, the [alert 4 fix](2026-12-16-override-vulnerable-glob.md) landed on main with the broader `glob@<14.0.6` override, which also covers the alert 2 range. The forward merge keeps that single override instead of two overlapping keys. Updating the parent instead would mean moving to `sigstore@5`. That version requires Node `^22.22.2 || ^24.15.0 || >=26.0.0`, while this repository supports Node 24.14.0. `cacache@21.0.2` declares `glob ^14.0.3` and calls glob the same way, so `cacache@20` with glob 14 is a known-compatible pairing.
 
 ## Evidence
 

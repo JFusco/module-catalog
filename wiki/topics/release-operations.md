@@ -24,10 +24,10 @@ version-update pull request limits set to zero. The [operator instructions](../.
 give the dedicated scan command and the job to verify.
 
 When an alert has no fixed version under the current ranges, use the smallest
-fix that works: update the parent, or add a pnpm override that covers only the
-vulnerable range. `pnpm-workspace.yaml` overrides `glob@>=13.0.5 <14.0.6` to
-`^14.0.6` for `cacache@20` under `sigstore@4`. `sigstore@5` would require Node
-above the supported 24.14.0. Remove the override once the parent no longer
+fix that works: update the parent, or add a pnpm override that covers the
+vulnerable range. `pnpm-workspace.yaml` overrides `glob@<14.0.6` to `^14.0.6`
+for `cacache@20` under `sigstore@4`, which resolves Dependabot alerts 2 and 4.
+`sigstore@5` would require Node above the supported 24.14.0. Remove the override once the parent no longer
 installs a vulnerable glob. See the [override record](../journal/2026-12-16-override-glob-alert-2.md).
 
 ## Coordinating npm publication
