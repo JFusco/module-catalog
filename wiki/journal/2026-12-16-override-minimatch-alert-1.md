@@ -17,7 +17,7 @@ No fixed version installs under those ranges. Upgrading `sigstore` to 5 moves th
 ## What changed
 
 - `pnpm-workspace.yaml` overrides `minimatch@>=7.0.0 <11.0.1` to `^11.0.1` (resolves 11.0.13).
-- glob 13 accepts only string or `RegExp` pattern parts, and minimatch 11 returns `Matcher` objects. A minimatch-only override would make glob 13 silently stop matching wildcard segments. `glob@>=13.0.0 <14.0.0` is therefore overridden to `^14.0.6` (resolves 14.0.9, the line built for minimatch 11). cacache only calls the top-level `glob()` function, and glob 14 keeps that API.
+- glob 13 accepts only string or `RegExp` pattern parts, and minimatch 11 returns `Matcher` objects. A minimatch-only override would make glob 13 silently stop matching wildcard segments. glob therefore has to stay on 14 (resolves 14.0.9, the line built for minimatch 11). The `glob@<14.0.6: ^14.0.6` override from the glob alert fix (JFusco/module-catalog#51) already does this, so this change keeps that override and does not add a second glob entry. cacache only calls the top-level `glob()` function, and glob 14 keeps that API.
 - `@tufjs/models` calls only `minimatch(target, pattern)`, which minimatch 11 keeps.
 
 ## Evidence
