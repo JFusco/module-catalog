@@ -1,7 +1,8 @@
 ---
 topics: [release-operations]
 plans: []
-issue: https://github.com/JFusco/module-catalog/issues/53
+issue: 'https://github.com/jfusco/module-catalog/issues/53'
+issues: ['https://github.com/jfusco/module-catalog/issues/53']
 ---
 # Override glob for Dependabot alert 2
 
