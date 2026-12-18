@@ -23,6 +23,13 @@ Dependabot alerts and security update pull requests are enabled, with both
 version-update pull request limits set to zero. The [operator instructions](../../OPERATING.md#dependency-updates)
 give the dedicated scan command and the job to verify.
 
+When an alert has no fixed version under the current ranges, use the smallest
+fix that works: update the parent, or add a pnpm override that covers the
+vulnerable range. `pnpm-workspace.yaml` overrides `glob@<14.0.6` to `^14.0.6`
+for `cacache@20` under `sigstore@4`, which resolves Dependabot alerts 2 and 4.
+`sigstore@5` would require Node above the supported 24.14.0. Remove the override once the parent no longer
+installs a vulnerable glob, together with the minimatch override that relies on glob 14. See the [override record](../journal/2026-12-16-override-glob-alert-2.md).
+
 ## Coordinating npm publication
 
 The [release workflow](../../.github/workflows/release.yml) uses trusted publishing for `module-catalog` from main. Its `npm-main-writers` queue also covers Graphify merges. The queue is bounded, so check canceled runs and confirm that a later successful run covers each eligible commit. Push and manual publication both require the current main revision.
