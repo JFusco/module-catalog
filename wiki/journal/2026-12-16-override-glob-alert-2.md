@@ -22,8 +22,8 @@ Dependabot alert 2 ([GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr
 
 ## Removal
 
-Remove the override after `sigstore` moves to a release that no longer installs a vulnerable glob, for example once the supported Node baseline allows `sigstore@5`. Confirm with `pnpm why glob` after removing it. See [dependency updates](../topics/release-operations.md#dependency-updates).
+Remove the override after `sigstore` moves to a release that no longer installs a vulnerable glob, for example once the supported Node baseline allows `sigstore@5`. The [minimatch override](2026-12-16-override-vulnerable-minimatch.md) also depends on it, because `glob@13` does not work with minimatch 11, so remove both together. Confirm with `pnpm why glob` after removing it. See [dependency updates](../topics/release-operations.md#dependency-updates).
 
 ## Follow-ups
 
-`pnpm audit` still reports two moderate `minimatch@10.2.6` advisories through `@tufjs/models`. Those advisories already existed on main and fall outside this change.
+When this branch was prepared, `pnpm audit` also reported two moderate `minimatch@10.2.6` advisories through `@tufjs/models`. They were outside this change and were handled separately by the [minimatch override](2026-12-16-override-vulnerable-minimatch.md) for issue 52, which main now carries.
