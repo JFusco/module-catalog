@@ -1,12 +1,7 @@
 {
-  "0": "Code Map Refresh Publishing",
   "1": "Wiki Graph Builder",
-  "3": "Wiki Integrity Checks",
   "4": "Plan Candidate Auditing",
   "5": "Wiki Graph Viewer UI",
-  "6": "Plan Discovery",
-  "7": "Frontmatter Parsing and Merge Sync",
   "9": "Merge Reconciliation and Packaging",
-  "12": "Module Catalog CLI",
-  "14": "Graph Route Finding"
+  "12": "Module Catalog CLI"
 }
