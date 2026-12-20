@@ -1,7 +1,8 @@
 ---
 topics: []
 plans: []
-issue: https://github.com/JFusco/module-catalog/issues/52
+issue: 'https://github.com/jfusco/module-catalog/issues/52'
+issues: ['https://github.com/jfusco/module-catalog/issues/52']
 ---
 # Override vulnerable minimatch
 

@@ -1,7 +1,8 @@
 ---
 topics: [wiki-navigation]
-pr: pending
-issue: https://github.com/JFusco/module-catalog/issues/59
+pr: 'https://github.com/jfusco/module-catalog/pull/60'
+issue: 'https://github.com/jfusco/module-catalog/issues/59'
+issues: ['https://github.com/jfusco/module-catalog/issues/59']
 ---
 # Retire the wiki viewer
 
