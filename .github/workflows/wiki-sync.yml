@@ -130,13 +130,12 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           if [ "$reconcile_status" != '0' ]; then exit "$reconcile_status"; fi
           node scripts/wiki/refresh-issue-state.cjs --strict
-          node scripts/wiki/build-graph.cjs
           node scripts/wiki/check.cjs
-          if [ -z "$(git status --porcelain -- wiki scripts/wiki/graph/data/graph.json)" ]; then
+          if [ -z "$(git status --porcelain -- ':(glob)wiki/**/*.md' ':(exclude)wiki/connections.md')" ]; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git add wiki scripts/wiki/graph/data/graph.json
+          git add ':(glob)wiki/**/*.md' ':(exclude)wiki/connections.md'
           proposed_tree="$(git write-tree)"
           if [ -n "$remote_head" ] &&
             [ "$(git rev-parse "$remote_head^{tree}")" = "$proposed_tree" ] &&
