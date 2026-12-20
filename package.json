@@ -55,8 +55,6 @@
     "release:preflight": "node scripts/check-release-commit.cjs",
     "release:preflight:selftest": "node scripts/check-release-commit.selftest.cjs",
     "wiki:check": "node scripts/wiki/check.cjs",
-    "graph:build": "node scripts/wiki/build-graph.cjs",
-    "graph:check": "node scripts/wiki/build-graph.cjs --check",
     "validate": "node bin/module-catalog.mjs validate",
     "test": "node --test test/*.test.mjs",
     "prepack": "npm run validate",
