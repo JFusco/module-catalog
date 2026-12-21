@@ -1,7 +1,8 @@
 ---
 topics: []
 plans: []
-issue: https://github.com/JFusco/module-catalog/issues/51
+issue: 'https://github.com/jfusco/module-catalog/issues/51'
+issues: ['https://github.com/jfusco/module-catalog/issues/51']
 ---
 # Override vulnerable glob
 

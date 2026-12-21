@@ -1,6 +1,8 @@
 ---
 topics: []
 plans: []
+issue: 'https://github.com/jfusco/module-catalog/issues/54'
+issues: ['https://github.com/jfusco/module-catalog/issues/54']
 ---
 
 # Override transitive minimatch for GHSA-g3hv-75wg-m249

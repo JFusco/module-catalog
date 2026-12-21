@@ -1,7 +1,8 @@
 ---
 topics: [release-operations]
 plans: [2026-12-14-coordinate-npm-releases-with-automated-merges-39b8054f71.md]
-issue: 'https://github.com/JFusco/module-catalog/issues/45'
+issue: 'https://github.com/jfusco/module-catalog/issues/45'
+issues: ['https://github.com/jfusco/module-catalog/issues/45']
 ---
 # Coordinate npm releases with automated merges
 

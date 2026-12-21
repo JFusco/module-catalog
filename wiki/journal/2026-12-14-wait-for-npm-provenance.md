@@ -1,7 +1,8 @@
 ---
 topics: [release-operations]
 plans: [2026-12-14-wait-for-delayed-npm-provenance-a98051d164.md]
-issue: https://github.com/JFusco/module-catalog/issues/48
+issue: 'https://github.com/jfusco/module-catalog/issues/48'
+issues: ['https://github.com/jfusco/module-catalog/issues/48']
 ---
 # Wait for delayed npm provenance
 
