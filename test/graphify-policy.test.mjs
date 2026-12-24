@@ -6,6 +6,12 @@ import { test } from 'node:test';
 
 const rebuild = /#\s*graphify-(?:(?:checkout|merge|rewrite)-)?hook-start\b|\bgraphify\s+(?:update|extract|cluster-only|watch)\b/;
 
+test('detects native Graphify rebuild markers and allows unrelated hook commands', () => {
+  assert.match('# graphify-hook-start', rebuild);
+  assert.match('# graphify-checkout-hook-start', rebuild);
+  assert.doesNotMatch('pnpm run verify:ci', rebuild);
+});
+
 test('Git operations leave shared map generation to GitHub', () => {
   const active = execFileSync('git', ['rev-parse', '--git-path', 'hooks'], { encoding: 'utf8' }).trim();
   for (const directory of new Set(['.husky', active])) {
