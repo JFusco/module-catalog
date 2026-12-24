@@ -41,3 +41,10 @@ To roll back, pause automatic merges, let in-flight operations settle and reconc
 When main advances before publication, a stale job may return `waiting` only after identifying one pending Release for the new commit and rereading its identity. The job relinquishes its queue slot immediately. Follow the recorded run within 15 minutes and verify the package or analyzer decision. A cancellation or missing successor reopens the original release obligation.
 
 npm can expose a package before its signed attestation reaches every registry reader. During post-publication verification, an HTTP 404 for that exact attestation now triggers bounded reads. Checks pause for 5, 10 and 20 seconds and then at most 30 seconds until the ten-minute deadline. Other errors keep their existing handling. A timeout records the observed commit, version and missing URL. Verify the original signature and digest before any notification recovery. Never republish to recover a missing proof. See the [implementation record](../journal/2026-12-14-wait-for-npm-provenance.md).
+
+## Shared code map
+
+GitHub publishes the six shared Graphify files through a checked pull request.
+Keep local previews isolated so ordinary Git operations leave the map clean.
+See the [Graphify skill](../../.agents/skills/graphify/SKILL.md) and the
+[publishing decision](../journal/2026-12-24-graphify-publishing.md).
