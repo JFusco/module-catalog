@@ -11,9 +11,11 @@ for the workflow inputs and delivery checks.
 
 ## Wiki reconciliation
 
-Merge-triggered, manual, and scheduled wiki updates share one review PR. The
-writer rebuilds the generated graph from the default branch and reconciles
-pending journals together so proposals do not conflict over shared output.
+Merge events, manual replays and the weekly schedule share one wiki review
+PR. The single writer reconciles pending journal entries and issue links.
+The wiki merger shares the `npm-main-writers` queue with releases and
+Graphify. It verifies the current maintenance commit, its release marker
+and all three required workflows before merging.
 See [wiki mechanics](../MECHANICS.md) for replay and recovery behavior.
 
 ## Dependency updates
