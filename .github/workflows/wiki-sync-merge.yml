@@ -1,0 +1,46 @@
+name: Merge wiki PRs
+
+on:
+  workflow_run:
+    workflows: ["Quality", "Commit message lint", "Wiki integrity"]
+    branches: ["bot/wiki-maintenance"]
+    types: [completed]
+  schedule:
+    - cron: "51 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+
+jobs:
+  merge:
+    if: >-
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.event == 'pull_request' &&
+        github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: npm-main-writers
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.14.0"
+      - name: Check and merge the single maintenance proposal
+        env:
+          WIKI_READ_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.BOT_TOKEN }}
+        run: |
+          test -n "$GH_TOKEN" || exit 1
+          node scripts/wiki/merge-wiki-sync.cjs
