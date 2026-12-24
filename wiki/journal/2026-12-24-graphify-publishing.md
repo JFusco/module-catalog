@@ -1,8 +1,8 @@
 ---
 topics: [release-operations]
 plans: [2026-12-24-keep-graphify-publishing-in-github-ba4c095a67.md]
-issue: 'https://github.com/JFusco/module-catalog/issues/68'
-issues: ['https://github.com/JFusco/module-catalog/issues/68']
+issue: 'https://github.com/jfusco/module-catalog/issues/68'
+issues: ['https://github.com/jfusco/module-catalog/issues/68']
 ---
 
 # Keep shared Graphify publishing in GitHub
