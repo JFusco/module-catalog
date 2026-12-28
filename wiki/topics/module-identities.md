@@ -39,3 +39,9 @@ because a quotation and its attribution must stay together.
 Search results owns the response to a query. A Search listing can display
 one region of that response. A list alone gives no evidence that the
 rendering can run a search or distinguish an empty result from a failure.
+
+## Explaining a match
+
+The optional [agent interface](../../lib/agent.mjs) groups checks by family membership while keeping the original records and conditions. A supplier ID can differ from the family ID. The response includes independent catalog and package provenance. Candidates never prove inventory support or approval. A context-dependent label requires evidence even when another record matches.
+
+The [compatibility policy](../../README.md#compatibility) reserves stronger minimums for a major release. Test the complete intended merge message. A documentation marker in the body can suppress a release even when the subject passes preflight.

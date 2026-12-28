@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/JFusco/module-catalog/schemas/explain/v1",
+  "title": "Module explanation v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["responseVersion", "packageVersion", "catalogSha256", "term", "normalized", "reasons", "definitions", "aliases", "families"],
+  "properties": {
+    "responseVersion": { "const": 1 },
+    "packageVersion": { "$ref": "#/$defs/text" },
+    "catalogSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "term": { "$ref": "#/$defs/text" },
+    "normalized": { "$ref": "#/$defs/text" },
+    "reasons": {
+      "type": "array", "uniqueItems": true, "minItems": 1,
+      "items": { "enum": ["candidate-with-checks", "candidate-without-checks", "context-required", "composition", "category", "reference-only", "excluded-role", "unknown"] }
+    },
+    "definitions": { "type": "array", "items": { "$ref": "#/$defs/definition" } },
+    "aliases": { "type": "array", "items": { "$ref": "#/$defs/alias" } },
+    "families": { "type": "array", "items": { "$ref": "#/$defs/family" } }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "definition": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "term", "family", "familyId", "role", "decision", "pattern", "purpose"],
+      "properties": {
+        "id": { "$ref": "#/$defs/text" },
+        "term": { "$ref": "#/$defs/text" },
+        "family": { "$ref": "#/$defs/text" },
+        "familyId": { "$ref": "#/$defs/text" },
+        "role": { "enum": ["module", "container", "primitive", "page-type", "platform-utility"] },
+        "decision": { "enum": ["package", "standard", "merge", "context-required"] },
+        "pattern": { "type": ["string", "null"] },
+        "purpose": { "$ref": "#/$defs/text" }
+      }
+    },
+    "alias": {
+      "type": "object", "additionalProperties": false,
+      "required": ["alias", "mode", "families", "destination", "condition"],
+      "properties": {
+        "alias": { "$ref": "#/$defs/text" },
+        "mode": { "enum": ["equivalent", "conditional", "composition", "category"] },
+        "families": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } },
+        "destination": { "$ref": "#/$defs/text" },
+        "condition": { "$ref": "#/$defs/text" },
+        "sourceUrl": { "$ref": "#/$defs/text" },
+        "relatedCondition": {
+          "type": "object", "additionalProperties": false, "required": ["alias", "condition"],
+          "properties": { "alias": { "$ref": "#/$defs/text" }, "condition": { "$ref": "#/$defs/text" } }
+        }
+      }
+    },
+    "family": {
+      "type": "object", "additionalProperties": false,
+      "required": ["family", "familyId", "checks"],
+      "properties": {
+        "family": { "$ref": "#/$defs/text" },
+        "familyId": { "$ref": "#/$defs/text" },
+        "checks": { "type": "array", "items": { "$ref": "#/$defs/check" } }
+      }
+    },
+    "check": {
+      "type": "object", "additionalProperties": false,
+      "required": ["definitionId", "capabilities", "acceptance", "sourceUrl"],
+      "properties": {
+        "definitionId": { "$ref": "#/$defs/text" },
+        "capabilities": { "type": "array", "uniqueItems": true, "minItems": 1, "items": { "$ref": "#/$defs/text" } },
+        "acceptance": { "$ref": "#/$defs/text" },
+        "sourceUrl": { "$ref": "#/$defs/text" }
+      }
+    }
+  }
+}
