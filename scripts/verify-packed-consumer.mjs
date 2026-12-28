@@ -5,6 +5,7 @@ import { copyFileSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSy
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { originalCatalog, originalLookup } from './packed/version-two.mjs';
 
 // The public 1.2.2 archive was published from commit 82272c1f5a6e14a126fc5ce4bd38142503b1f457.
 const baselineIntegrity = 'sha512-QK5l6Xy2UZ79qA9/ckNhG8gEdjEnAhYVfmNg9swpjWSKto3gucoZJucbu50TxWw31BBwWVlGzeFwen8EfuNxpA==';
@@ -109,10 +110,12 @@ try {
   for (const loader of ['import', 'require']) {
     const { lookups: expected, ...publishedExports } = readLegacy(baseline, loader, '1.2.2');
     const { lookups: actual, ...candidateExports } = readLegacy(candidate, loader, archive.version);
+    candidateExports.catalog = originalCatalog(candidateExports.catalog);
     assert.deepEqual(candidateExports, publishedExports, loader + ' legacy exports and normalized labels');
     assert.equal(actual.length, expected.length, loader + ' lookup corpus size');
     for (const [index, row] of expected.entries()) {
-      assert.deepEqual(actual[index], row, loader + ' lookup for ' + JSON.stringify(row[0]));
+      const [term, key, result] = actual[index];
+      assert.deepEqual([term, key, originalLookup(result)], row, loader + ' lookup for ' + JSON.stringify(row[0]));
     }
   }
 
@@ -140,8 +143,23 @@ try {
   execFileSync(process.execPath, [fileURLToPath(import.meta.resolve('typescript/bin/tsc')),
     '--noEmit', '--strict', '--module', 'NodeNext', '--target', 'es2022', 'agent-consumer.mts'],
     { cwd: candidate, stdio: 'inherit' });
+  // Exercise each complete guide example in a fresh installed consumer.
+  const guide = readFileSync(join(candidate, 'node_modules/module-catalog/README.md'), 'utf8');
+  const examples = [...guide.matchAll(/^```js\n([\s\S]*?)^```$/gm)].map(match => match[1]);
+  assert.equal(examples.length, 4);
+  function example(directory, index, assertion) {
+    return execFileSync(process.execPath, ['--input-type=module', '-e',
+      "import assert from 'node:assert/strict';\n" + examples[index] + '\n' + assertion],
+    { cwd: directory, encoding: 'utf8' });
+  }
+  assert.match(example(candidate, 0, "assert.equal(result.families[0].family, 'Location finder')"), /Location finder/);
+  for (const consumer of [baseline, candidate]) {
+    example(consumer, 1, "assert.deepEqual(checks.map(row => row.id), ['location-finder'])");
+  }
+  assert.match(example(candidate, 2, "assert.equal(viewer.families[0].family, 'PDF viewer')"), /PDF viewer/);
+  assert.match(example(candidate, 3, "assert.equal(contract.definitionId, 'breadcrumbs')"), /unknown\nmissing\n$/);
   assert.equal(malformedCatalogError(candidate), malformedCatalogError(baseline));
-  console.log(`Packed consumers passed 1.2.2 compatibility and agent checks on Node ${process.version}.`);
+  console.log(`Packed consumers passed the 1.2.2 comparison with four reviewed contracts and agent checks on Node ${process.version}.`);
 } finally {
   rmSync(root, { recursive: true, force: true });
 }

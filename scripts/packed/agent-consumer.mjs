@@ -34,3 +34,19 @@ for (const args of [['explain'], ['explain', '   ']]) {
   assert.match(error.stderr, /^Expected a non-empty module name\n$/);
   assert.equal(error.stdout, '');
 }
+
+for (const [name, id, keys] of [
+  ['FAQAccordion', 'general-accordion', ['accordion-section-content']],
+  ['Vertical tabs', 'tabbed-content', ['tab-panel-association']],
+  ['Breadcrumbs', 'breadcrumbs', ['breadcrumb-ancestor-order', 'breadcrumb-destinations']],
+  ['Language selector', 'language-selector', ['language-choice-destination']],
+]) {
+  const answer = explain(name);
+  const [family] = answer.families;
+  assert.equal(family.checks.length, 1);
+  const [check] = family.checks;
+  assert.equal(check.definitionId, id);
+  assert.deepEqual(check.capabilities, keys);
+  assert.ok(check.acceptance && check.sourceUrl.startsWith('https://experienceleague.adobe.com/'));
+  assert.deepEqual(JSON.parse(run(['explain', name]).stdout), answer);
+}
