@@ -1,8 +1,8 @@
 ---
 topics: [module-identities]
 plans: [2026-12-28-explain-module-matches-with-their-checks-49b6149943.md]
-issue: 'https://github.com/JFusco/module-catalog/issues/88'
-issues: ['https://github.com/JFusco/module-catalog/issues/88']
+issue: 'https://github.com/jfusco/module-catalog/issues/88'
+issues: ['https://github.com/jfusco/module-catalog/issues/88']
 ---
 
 # Explain inherited rendering checks
