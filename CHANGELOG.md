@@ -1,3 +1,25 @@
+# Release 1.3.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **agent:** explain catalog matches (`e0047d7`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- None.
+
 # Release 1.2.2
 
 ## Summary
