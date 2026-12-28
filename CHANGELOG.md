@@ -1,3 +1,25 @@
+# Release 2.0.0
+
+## Summary
+
+This release contains 1 breaking change, 0 features, 0 fixes, and 0 other changes.
+
+## Breaking changes
+
+- **catalog:** add four family checks (`de23659`)
+
+## Features
+
+- None.
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- None.
+
 # Release 1.3.0
 
 ## Summary
