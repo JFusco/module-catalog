@@ -45,3 +45,7 @@ rendering can run a search or distinguish an empty result from a failure.
 The optional [agent interface](../../lib/agent.mjs) groups checks by family membership while keeping the original records and conditions. A supplier ID can differ from the family ID. The response includes independent catalog and package provenance. Candidates never prove inventory support or approval. A context-dependent label requires evidence even when another record matches.
 
 The [compatibility policy](../../README.md#compatibility) reserves stronger minimums for a major release. Test the complete intended merge message. A documentation marker in the body can suppress a release even when the subject passes preflight.
+
+## Discovering a name
+
+Use the shipped definitions to compare the editing job, then [explain the original label](../../README.md#explain-a-module). The first purpose-search experiment ranked records by distinct whole words in the best matching field. Common words often outweighed the editing responsibility. Keep search out of the published interface until an independent evaluation demonstrates useful retrieval and preserves abstentions.
