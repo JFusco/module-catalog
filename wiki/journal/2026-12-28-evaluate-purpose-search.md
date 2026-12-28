@@ -1,8 +1,8 @@
 ---
 topics: [module-identities]
 plans: [2026-12-28-evaluate-search-by-purpose-327a93cbe0.md]
-issue: 'https://github.com/JFusco/module-catalog/issues/93'
-issues: ['https://github.com/JFusco/module-catalog/issues/93']
+issue: 'https://github.com/jfusco/module-catalog/issues/93'
+issues: ['https://github.com/jfusco/module-catalog/issues/93']
 ---
 
 # Withhold search by purpose
