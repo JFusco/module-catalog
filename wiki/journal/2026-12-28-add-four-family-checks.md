@@ -1,8 +1,8 @@
 ---
 topics: [module-identities]
 plans: [2026-12-28-add-four-minimum-rendering-contracts-04e6d114b3.md]
-issue: 'https://github.com/JFusco/module-catalog/issues/95'
-issues: ['https://github.com/JFusco/module-catalog/issues/95']
+issue: 'https://github.com/jfusco/module-catalog/issues/95'
+issues: ['https://github.com/jfusco/module-catalog/issues/95']
 ---
 
 # Add checks to four existing families
