@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import catalog from '../catalog/modules.json' with { type: 'json' };
 import { lookup } from '../lib/index.mjs';
+import { additions } from '../scripts/packed/version-two.mjs';
 
 test('definitions have stable identities, named families and explicit ownership', () => {
   const ids = new Set();
@@ -29,11 +30,25 @@ test('the r02 seed retains the source definitions and conditional aliases', () =
 });
 
 test('researched module behaviors have distinct keys, a practical check and a primary reference', () => {
-  for (const entry of catalog.definitions.filter((row) => row.sourceUrl)) {
+  const suppliers = new Set();
+  const ids = new Map();
+  for (const entry of catalog.definitions) {
+    if (ids.has(entry.family)) assert.equal(entry.familyId, ids.get(entry.family));
+    ids.set(entry.family, entry.familyId);
+    const present = ['capabilities', 'acceptance', 'sourceUrl'].filter(key => Object.hasOwn(entry, key));
+    if (!present.length) continue;
+    assert.equal(present.length, 3, entry.id);
+    assert.equal(entry.role, 'module');
+    assert.ok(!suppliers.has(entry.family), entry.family);
+    suppliers.add(entry.family);
+    assert.ok(entry.acceptance.trim());
     assert.equal(new URL(entry.sourceUrl).protocol, 'https:');
     assert.ok(entry.acceptance && entry.capabilities.length > 0);
     assert.deepEqual([...new Set(entry.capabilities)], entry.capabilities);
   }
+  const direct = catalog.definitions.filter(row => row.role === 'module' && row.decision !== 'context-required');
+  assert.equal(new Set(direct.map(row => row.family)).size, 105);
+  assert.equal(suppliers.size, 21);
   const locator = catalog.definitions.find((row) => row.id === 'location-finder');
   assert.deepEqual(locator.capabilities, ['location-query', 'location-results']);
   assert.ok(catalog.aliases.find((row) => row.alias === 'Store locator').families.includes(locator.family));
@@ -124,4 +139,27 @@ test('native estimates require computation and recovery without changing embed r
   assert.deepEqual(lookup('Interactive embed').requiredCapabilities, []);
   assert.deepEqual(lookup('Embedded calculator').families, ['Interactive embed']);
   assert.deepEqual(lookup('Embedded calculator').requiredCapabilities, []);
+});
+
+test('four contracts cover the nine original terms and leave conditional and item names alone', () => {
+  const terms = {
+    Accordion: ['Features accordion', 'FAQ accordion', 'General accordion', 'Reference accordion'],
+    Tabs: ['Tabbed content', 'Horizontal tabs', 'Vertical tabs'],
+    Breadcrumbs: ['Breadcrumbs'],
+    'Language selector': ['Language selector'],
+  };
+  for (const [family, id, keys] of additions) {
+    const members = catalog.definitions.filter(row => row.family === family);
+    assert.deepEqual(members.map(row => row.term), terms[family]);
+    assert.deepEqual(members.filter(row => row.capabilities).map(row => row.id), [id]);
+    for (const label of [family, ...terms[family]]) {
+      assert.deepEqual(lookup(label).families, [family]);
+      assert.deepEqual(lookup(label).requiredCapabilities, keys);
+    }
+  }
+  for (const label of ['Topic accordion', 'Explore topic accordion', 'Explore tabs', 'Breadcrumb and share',
+    'Accordion item', 'Tab panel', 'Breadcrumb item', 'Language option', 'Arrow toggle', 'Disclosure', 'Tabset']) {
+    assert.deepEqual(lookup(label).families, [], label);
+    assert.deepEqual(lookup(label).requiredCapabilities, [], label);
+  }
 });

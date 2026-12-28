@@ -8,19 +8,21 @@ import manifest from 'module-catalog/package.json' with { type: 'json' };
 import { explain } from 'module-catalog/agent';
 import schema from 'module-catalog/explain.schema.json' with { type: 'json' };
 
+import { originalCatalog, originalLookup } from '../scripts/packed/version-two.mjs';
+
 const digest = data => createHash('sha256').update(data).digest('hex');
 const validate = new Ajv({ strict: true }).compile(schema);
 const labels = [...new Set([...catalog.definitions.map(d => d.term), ...catalog.aliases.map(a => a.alias)].map(normalizeName))];
 
-test('public 1.2.2 data, schema and ordered legacy responses are preserved', () => {
+test('only four reviewed contracts differ from 1.2.2 data and ordered responses', () => {
   // Generated from the verified registry archive, independent of the current implementation.
-  assert.equal(digest(readFileSync(new URL('../catalog/modules.json', import.meta.url))),
+  assert.equal(digest(JSON.stringify(originalCatalog(catalog), null, 2) + '\n'),
     '852bd1b722527983dbb8681ccf0e77a361cb13e2507ddf0dbe9e683a823955b1');
   assert.equal(digest(readFileSync(new URL('../schemas/catalog.schema.json', import.meta.url))),
     '24b614ddd1a4327a0b030b2c6ec599c006ad081d3b01b5aa8ac4f16fb3c599f6');
   const terms = [...catalog.definitions.flatMap(d => [d.term, d.id, d.family]),
     ...catalog.aliases.map(a => a.alias), 'FAQAccordion', 'CTAWrapper', 'No such module', ''];
-  assert.equal(digest(JSON.stringify(terms.map(term => [normalizeName(term), lookup(term)]))),
+  assert.equal(digest(JSON.stringify(terms.map(term => [normalizeName(term), originalLookup(lookup(term))]))),
     '9dface492d22434e2a8d00ca4f7eca91bd94e945e321477891aa67f7e22ea996');
 });
 
@@ -47,7 +49,7 @@ test('each candidate inherits all and only its own evidence without adding owner
       })));
     }
   }
-  assert.deepEqual([labels.length, excluded, checked, inherited], [214, 57, 37, 20]);
+  assert.deepEqual([labels.length, excluded, checked, inherited], [214, 57, 46, 25]);
 });
 
 test('sibling and alias evidence carries its own provenance without mutable references', () => {

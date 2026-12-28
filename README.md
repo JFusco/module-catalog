@@ -31,7 +31,7 @@ for (const { family, checks } of result.families) {
 }
 ```
 
-Read every `reason` in `reasons` and keep the source label. A result can include both a definition and an alias. The family is a candidate. Check each condition against the original source, then verify the behavior in the project's rendering inventory. Alias references explain a name. Sources attached to checks illustrate a required behavior. Empty checks leave support unassessed.
+Read every entry in `reasons` and keep the source label. A result can include both a definition and an alias. The family is a candidate. Check each condition against the original source, then verify the behavior in the project's rendering inventory. Alias references explain a name. Sources attached to checks illustrate a required behavior. Empty checks leave support unassessed.
 
 For `Card listing`, inspect the source for query and filter ownership. For `Breadcrumb and share`, preserve both pieces. A reference such as `Data table` supplies guidance only. An unknown name returns `unknown` with exit status zero. Invalid input exits nonzero. Correct the input or installation before trying again. Local lookups have no network or retry loop.
 
@@ -50,6 +50,82 @@ const checks = match.families.flatMap(family =>
 );
 ```
 
-## Compatibility
+## Moving to 2.0
 
-The agent interfaces are opt-in. Existing imports and `lookup` continue to work with the same catalog data through the interface releases. Stronger minimum requirements for existing families are planned for 2.0.0. Pin an exact version to control adoption. Check version and data changes separately and revalidate revision-bound evidence on upgrade. After 2.0.0, fixes will ship on the current main line only. Existing 1.x versions will remain available without backports.
+Four existing families now require evidence. Names, patterns, alias conditions and the catalog schema stay the same. A name with no recorded evidence can move from unassessed to unknown. Consumers can keep an exact 1.x pin until ready. Review broad ranges and unpinned installs before upgrading. Future fixes ship from main only, without 1.x backports.
+
+Record the installed version and catalog digest. Rebuild discovery, inventory and dependent artifacts when their inputs change. Keep old decisions separately. Review each new digest against the original evidence before relying on it. Reverting a consumer requires the matching pin, lockfile and artifacts.
+
+| Family | Example that passes | Example that fails |
+|---|---|---|
+| [Accordion](https://experienceleague.adobe.com/en/docs/experience-manager-core-components/using/wcm-components/accordion) | After reordering, each feature, FAQ, general section or reference opens its own content. A single disclosure reveals its own section. | An FAQ opens the previous answer or ignores configured expansion. |
+| [Tabs](https://experienceleague.adobe.com/en/docs/experience-manager-core-components/using/wcm-components/tabs) | Switch and return after reordering tabbed content, horizontal tabs or vertical tabs. Each label still selects its panel and the configured default loads first. | A label selects the panel that used to occupy its position. |
+| [Breadcrumbs](https://experienceleague.adobe.com/en/docs/experience-manager-core-components/using/wcm-components/breadcrumb) | Pages with the same title in different branches show their own ancestor order and links under the configured visibility and depth. | One ancestor links into the other branch. |
+| [Language selector](https://experienceleague.adobe.com/en/docs/experience-manager-core-components/using/wcm-components/language-navigation) | A choice opens its corresponding translation or follows the configured missing-translation policy. A site or region switch reaches its own destination. | Every choice sends visitors to the same unrelated landing page. |
+
+Use representative test content when a second branch, a translated page or reorderable panels are unavailable. Keep support unknown until the checks can be verified.
+
+These examples use Adobe Core Components as precedents. [USWDS language guidance](https://designsystem.digital.gov/components/language-selector/) also addresses sites with incomplete translations. The project defines which destinations and fallback behavior it offers. The checks are catalog policy. Assess applicable accessibility requirements separately.
+
+## Work offline with a description
+
+When you know the editing task but lack a label, inspect the installed definitions. Compare purpose, parts and variants with the source. Keep the original label and any competing interpretations. For example, a page displaying an annual report inline may need PDF viewer. A download link alone is insufficient.
+
+```js
+import { catalog } from 'module-catalog';
+import { explain } from 'module-catalog/agent';
+
+const candidates = catalog.definitions.filter(row => row.role === 'module' && row.term.includes('PDF'));
+for (const row of candidates) console.log(row.term, row.purpose, row.parts, row.variants);
+const viewer = explain('PDF viewer');
+console.log(viewer.families[0].checks);
+```
+
+Use `explain` to check a known label. Compare the digest against the actual installed bytes. Inspect the supplied check and source before gathering project-specific evidence. The example below uses synthetic evidence. Keep actual evidence in private storage.
+
+```js
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { explain } from 'module-catalog/agent';
+
+const result = explain('Breadcrumbs');
+const bytes = readFileSync(new URL(import.meta.resolve('module-catalog/catalog')));
+if (createHash('sha256').update(bytes).digest('hex') !== result.catalogSha256) {
+  throw new Error('Check the installed catalog and rerun after correcting it');
+}
+const [contract] = result.families[0].checks;
+console.log(contract.definitionId, contract.acceptance, contract.sourceUrl);
+
+function evidenceStatus(keys, evidence) {
+  if (!keys.length) return 'unassessed';
+  if (keys.some(key => evidence[key] === 'missing')) return 'missing';
+  return keys.every(key => evidence[key] === 'supported') ? 'supported' : 'unknown';
+}
+const evidence = { 'breadcrumb-ancestor-order': 'supported' };
+console.log(evidenceStatus(contract.capabilities, evidence)); // unknown
+evidence['breadcrumb-destinations'] = 'missing';
+console.log(evidenceStatus(contract.capabilities, evidence)); // missing
+```
+
+Stop on a digest mismatch, an unknown label, a competing owner or an unmet condition. Ask for the missing source evidence. For `Embedded calculator`, keep the original condition and alias reference. Interactive embed has no shared practical test, so support remains unassessed. A supported behavior alone never approves a rendering. Repeat a local assessment only after correcting the input, installation or evidence.
+
+## Interpret equivalent names
+
+The following examples illustrate the shared condition about matching source composition. Check who edits the content and how the parts behave. Keep every original condition, including when a definition shares the same label.
+
+| Source label | Matching example | Near miss |
+|---|---|---|
+| Meet our team | A collection of people with names and details | A single executive biography |
+| News publications | A listing of dated publication cards | A single press release |
+| Explore | Topic navigation with related summaries | A button reading “Explore” |
+| Related insights carousel | Related insight cards with traversal controls | Fixed related links |
+| Build links callout | An editorial panel emphasizing a set of next steps | A site-wide navigation menu |
+| Generic callout | A focused message inside an article | A system error alert |
+| Rich text callout | A highlighted editorial note with formatted text | Ordinary article paragraphs |
+| Search results module | A query owner handling results, empty and failed states | A single search result card |
+| Generic text cards | A text-first grid of related entries | One text card |
+| Image cards | A grid of image-led content cards | A decorative image |
+| About author module | An author biography attached to an article | A byline alone |
+| Startup dictionary | Linked terms with contextual definitions | A directory of startup companies |
+
+`Callout box` retains “As Summary box.” Its related condition requires editorial key facts. A UI-first resolver can legitimately map the separate label `Callout` to Alert. Preserve that answer beside the catalog explanation and check the source before proposing an owner.
