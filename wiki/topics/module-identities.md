@@ -53,3 +53,11 @@ Use the shipped definitions to compare the editing job, then [explain the origin
 ## Checking interactive sections and navigation
 
 [Four 2.0 contracts](../../README.md#moving-to-20) add five keys. Use the family check even when a sibling supplies it. Verify content stays with its own section or tab, ancestor order and destinations reflect the correct branch, and language links honor the configured mode. Use representative test content and keep missing evidence unresolved. A disclosure control alone does not identify a module.
+
+## Download and search boundaries
+
+Defer File download and Search box. Neither reached the minimum of two distinct projects with reviewed independent ownership. Revisit each separately when new evidence is available. Count a project once per candidate. Product precedents suggest what to test.
+
+**File download** would bind a replaceable asset to its authored retrieval action. Change the file and verify the target, label and any derived size or type. A general link, CTA, asset field or inline PDF viewer alone is insufficient. See [AEM Download v2](https://experienceleague.adobe.com/en/docs/experience-manager-core-components/using/wcm-components/download) and the [WordPress File block](https://wordpress.org/documentation/article/file-block/).
+
+**Search box** would hand off a query to a separately configured receiver. Submit two queries including spaces and accents. Verify that the receiver gets the latest query and scope. A header icon, text input or component displaying its own results does not establish that responsibility. Compare the handoff to a configured results page in [SXA Search Box](https://doc.sitecore.com/xp/en/users/sxa/103/sitecore-experience-accelerator/use-the-sxa-search-components.html) with the in-place results in [AEM Quick Search](https://experienceleague.adobe.com/en/docs/experience-manager-core-components/using/wcm-components/quick-search) and see [WordPress Search](https://wordpress.org/documentation/article/search-block/) for another product example.
