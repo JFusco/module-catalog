@@ -32,6 +32,7 @@
       "default": "./lib/agent.mjs"
     },
     "./explain.schema.json": "./schemas/explain.schema.json",
+    "./search.schema.json": "./schemas/search.schema.json",
     "./catalog": "./catalog/modules.json",
     "./schema": "./schemas/catalog.schema.json",
     "./package.json": "./package.json"

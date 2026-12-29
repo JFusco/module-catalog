@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
+import Ajv from 'ajv/dist/2020.js';
 import { lookup, catalog } from 'module-catalog';
 import { explain } from 'module-catalog/agent';
 import schema from 'module-catalog/explain.schema.json' with { type: 'json' };
@@ -49,4 +50,29 @@ for (const [name, id, keys] of [
   assert.deepEqual(check.capabilities, keys);
   assert.ok(check.acceptance && check.sourceUrl.startsWith('https://experienceleague.adobe.com/'));
   assert.deepEqual(JSON.parse(run(['explain', name]).stdout), answer);
+}
+
+import { search } from 'module-catalog/agent';
+import searchSchema from 'module-catalog/search.schema.json' with { type: 'json' };
+assert.equal(searchSchema.properties.responseVersion.const, 1);
+assert.equal(require('module-catalog/agent').search, search);
+assert.deepEqual(require('module-catalog/search.schema.json'), searchSchema);
+const validateSearch = new Ajv({ strict: true }).addSchema(schema).compile(searchSchema);
+for (const query of ['Find the nearest branch by postal code', 'Order pizza online', 'Side form', 'Callout box']) {
+  const response = search(query, { role: 'module', limit: 1 });
+  assert.ok(validateSearch(response), JSON.stringify(validateSearch.errors));
+  const result = run(['search', query, '--role', 'module', '--limit', '1']);
+  assert.deepEqual(JSON.parse(result.stdout), response);
+  assert.equal(result.stderr, '');
+}
+assert.equal(search('Order pizza online').status, 'no-match');
+const found = search('Find a nearby store');
+assert.equal(found.results[0].explanation.term, 'Location finder');
+assert.equal(found.packageVersion, require('module-catalog/package.json').version);
+assert.equal(found.catalogSha256, explain('Location finder').catalogSha256);
+for (const args of [[], ['---'], ['label', '--role', 'owner'], ['label', '--limit', '0'],
+  ['label', '--limit', 'abc'], ['label', '--job', 'test']]) {
+  const error = run(['search', ...args], 1);
+  assert.equal(error.stdout, '');
+  assert.match(error.stderr, /^[^\n]+\n$/);
 }

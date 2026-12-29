@@ -46,3 +46,20 @@ export interface Explanation extends Provenance {
 }
 
 export function explain(term: string): Explanation;
+
+export interface SearchResult {
+  explanation: Explanation;
+  matches: string[];
+  matchedFields: ('term' | 'family' | 'purpose' | 'parts' | 'variants' | 'discovery')[];
+  members: { id: string; term: string; role: 'module'; purpose: string; parts: string }[];
+}
+
+export interface SearchResponse extends Provenance {
+  query: string;
+  advisory: true;
+  status: 'exact' | 'candidates' | 'needs-context' | 'no-match';
+  question: string | null;
+  results: SearchResult[];
+}
+
+export function search(query: string, options?: { role?: Role; limit?: number }): SearchResponse;
