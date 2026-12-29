@@ -1,1 +1,14 @@
-{"0": "contract-v1.mjs", "1": "Wiki Graph Builder", "2": "plans.cjs", "3": "search.mjs", "4": "Plan Candidate Auditing", "5": "archive-plan.cjs", "6": "audit-plan-candidates.cjs", "7": "reconcile-merges.cjs", "8": "routing.cjs", "9": "Merge Reconciliation and Packaging", "10": "semantic-release-notes.cjs", "11": "dates.cjs", "12": "validate_pr_body.cjs", "13": "retired-links.cjs", "14": "agent.d.mts"}
+{
+  "0": "contract-v1.mjs",
+  "1": "Wiki Graph Builder",
+  "3": "search.mjs",
+  "4": "Plan Candidate Auditing",
+  "6": "audit-plan-candidates.cjs",
+  "7": "reconcile-merges.cjs",
+  "8": "routing.cjs",
+  "9": "Merge Reconciliation and Packaging",
+  "10": "semantic-release-notes.cjs",
+  "12": "validate_pr_body.cjs",
+  "13": "retired-links.cjs",
+  "14": "agent.d.mts"
+}
