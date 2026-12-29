@@ -39,3 +39,31 @@ because a quotation and its attribution must stay together.
 Search results owns the response to a query. A Search listing can display
 one region of that response. A list alone gives no evidence that the
 rendering can run a search or distinguish an empty result from a failure.
+
+## Explaining a match
+
+The optional [agent interface](../../lib/agent.mjs) groups checks by family membership while keeping the original records and conditions. A supplier ID can differ from the family ID. The response includes independent catalog and package provenance. Candidates never prove inventory support or approval. A context-dependent label requires evidence even when another record matches.
+
+The [compatibility policy](../../README.md#moving-to-20) reserves stronger minimums for a major release. Test the complete intended merge message. A documentation marker in the body can suppress a release even when the subject passes preflight.
+
+## Discovering a name
+
+Use the shipped definitions to compare the editing job, then [explain the original label](../../README.md#explain-a-module). The first purpose-search experiment ranked records by distinct whole words in the best matching field. Common words often outweighed the editing responsibility. That prototype stayed private because it retrieved only five of twenty expected families.
+
+## Checking interactive sections and navigation
+
+[Four 2.0 contracts](../../README.md#moving-to-20) add five keys. Use the family check even when a sibling supplies it. Verify content stays with its own section or tab, ancestor order and destinations reflect the correct branch, and language links honor the configured mode. Use representative test content and keep missing evidence unresolved. A disclosure control alone does not identify a module.
+
+## Download and search boundaries
+
+Defer File download and Search box. Neither reached the minimum of two distinct projects with reviewed independent ownership. Revisit each separately when new evidence is available. Count a project once per candidate. Product precedents suggest what to test.
+
+**File download** would bind a replaceable asset to its authored retrieval action. Change the file and verify the target, label and any derived size or type. A general link, CTA, asset field or inline PDF viewer alone is insufficient. See [AEM Download v2](https://experienceleague.adobe.com/en/docs/experience-manager-core-components/using/wcm-components/download) and the [WordPress File block](https://wordpress.org/documentation/article/file-block/).
+
+**Search box** would hand off a query to a separately configured receiver. Submit two queries including spaces and accents. Verify that the receiver gets the latest query and scope. A header icon, text input or component displaying its own results does not establish that responsibility. Compare the handoff to a configured results page in [SXA Search Box](https://doc.sitecore.com/xp/en/users/sxa/103/sitecore-experience-accelerator/use-the-sxa-search-components.html) with the in-place results in [AEM Quick Search](https://experienceleague.adobe.com/en/docs/experience-manager-core-components/using/wcm-components/quick-search) and see [WordPress Search](https://wordpress.org/documentation/article/search-block/) for another product example.
+
+## Search by editing purpose
+
+Use [purpose search](../../README.md#search-by-editing-purpose) when a description lacks a known label. Search is local. It combines field matches and everyday descriptions only when the request supplies several distinct clues for the same job. It can return no suggestions. For example, capturing newsletter subscriptions and delivering a mailing are different jobs. Only the first is described by Newsletter signup.
+
+For a known name, inspect its original explanation. When working from a description, compare the grouped definitions and explain the proposed term. Check the complete catalog once if the result is missing or unclear. Ask what the section controls before resolving uncertainty. Discovery vocabulary is outside the catalog digest and confers no ownership, rendering support or approval.

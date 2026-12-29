@@ -440,7 +440,12 @@
       "pattern": "accordion",
       "purpose": "Provides reusable expandable rich-text sections",
       "parts": "Heading, introduction, titled sections, rich text",
-      "variants": "Single-open or multi-open; section or page body"
+      "variants": "Single-open or multi-open; section or page body",
+      "capabilities": [
+        "accordion-section-content"
+      ],
+      "acceptance": "Open every titled section and verify it reveals its own content. Reverse two sections when available and repeat. Check configured expansion and deep links where offered. A single disclosure must reveal its own content.",
+      "sourceUrl": "https://experienceleague.adobe.com/en/docs/experience-manager-core-components/using/wcm-components/accordion"
     },
     {
       "id": "reference-accordion",
@@ -466,7 +471,12 @@
       "pattern": "tabs",
       "purpose": "Organizes related content into switchable panels",
       "parts": "Tab labels, panel headings, body content, optional media",
-      "variants": "Horizontal tabs, vertical tabs, scrollable tabs"
+      "variants": "Horizontal tabs, vertical tabs, scrollable tabs",
+      "capabilities": [
+        "tab-panel-association"
+      ],
+      "acceptance": "Reorder the supplied panels. Check the configured default where present, switch tabs and return. Each label must still open its own panel.",
+      "sourceUrl": "https://experienceleague.adobe.com/en/docs/experience-manager-core-components/using/wcm-components/tabs"
     },
     {
       "id": "horizontal-tabs",
@@ -1355,7 +1365,13 @@
       "pattern": "breadcrumbs",
       "purpose": "Shows the user’s current location in the site hierarchy",
       "parts": "Home link, ancestor links, current page",
-      "variants": "Inline, compact, or hidden on mobile"
+      "variants": "Inline, compact, or hidden on mobile",
+      "capabilities": [
+        "breadcrumb-ancestor-order",
+        "breadcrumb-destinations"
+      ],
+      "acceptance": "Open pages with the same title in different branches. Check the visible ancestors in order and follow each link to its intended page. Apply the configured depth, hidden-page and current-page settings.",
+      "sourceUrl": "https://experienceleague.adobe.com/en/docs/experience-manager-core-components/using/wcm-components/breadcrumb"
     },
     {
       "id": "masthead",
@@ -2050,7 +2066,12 @@
       "pattern": null,
       "purpose": "Switches the site or page language or region",
       "parts": "Current language, available languages, links or menu",
-      "variants": "Inline links, dropdown, or utility bar item"
+      "variants": "Inline links, dropdown, or utility bar item",
+      "capabilities": [
+        "language-choice-destination"
+      ],
+      "acceptance": "Follow each offered choice to its configured destination. For corresponding pages, test a translated page and the configured handling of a missing translation. For site or region switching, verify the chosen target. A wrong destination fails in either mode.",
+      "sourceUrl": "https://experienceleague.adobe.com/en/docs/experience-manager-core-components/using/wcm-components/language-navigation"
     },
     {
       "id": "chart-embed",

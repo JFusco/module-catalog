@@ -1,6 +1,6 @@
 {
   "name": "module-catalog",
-  "version": "1.2.2",
+  "version": "2.1.0",
   "description": "Shared component and module names, ownership rules and rendering requirements for CMS site builders.",
   "type": "module",
   "private": false,
@@ -27,6 +27,12 @@
   },
   "exports": {
     ".": "./lib/index.mjs",
+    "./agent": {
+      "types": "./lib/agent.d.mts",
+      "default": "./lib/agent.mjs"
+    },
+    "./explain.schema.json": "./schemas/explain.schema.json",
+    "./search.schema.json": "./schemas/search.schema.json",
     "./catalog": "./catalog/modules.json",
     "./schema": "./schemas/catalog.schema.json",
     "./package.json": "./package.json"
@@ -71,7 +77,8 @@
     "conventional-changelog-conventionalcommits": "10.4.3",
     "husky": "9.1.7",
     "semantic-release": "26.0.3",
-    "sigstore": "4.1.1"
+    "sigstore": "4.1.1",
+    "typescript": "5.9.3"
   },
   "dependencies": {
     "ajv": "8.20.0"
