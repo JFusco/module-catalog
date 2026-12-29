@@ -66,4 +66,6 @@ Defer File download and Search box. Neither reached the minimum of two distinct 
 
 Use [purpose search](../../README.md#search-by-editing-purpose) when a description lacks a known label. Search is local. It combines field matches and everyday descriptions only when the request supplies several distinct clues for the same job. It can return no suggestions. For example, capturing newsletter subscriptions and delivering a mailing are different jobs. Only the first is described by Newsletter signup.
 
+Describe one section at a time. “Explore programs” is a destination label. “Show programs like this degree” describes a relationship. Keep audience links, popular searches and unrelated buttons out of the description. A page trail needs hierarchy evidence. A teaching assignment and a searchable staff directory are different editing jobs.
+
 For a known name, inspect its original explanation. When working from a description, compare the grouped definitions and explain the proposed term. Check the complete catalog once if the result is missing or unclear. Ask what the section controls before resolving uncertainty. Discovery vocabulary is outside the catalog digest and confers no ownership, rendering support or approval.
