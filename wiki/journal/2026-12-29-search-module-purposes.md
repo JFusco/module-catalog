@@ -1,8 +1,8 @@
 ---
 topics: [module-identities]
 plans: [2026-12-29-discover-modules-by-editing-purpose-bf0efbe004.md]
-issue: 'https://github.com/JFusco/module-catalog/issues/101'
-issues: ['https://github.com/JFusco/module-catalog/issues/101']
+issue: 'https://github.com/jfusco/module-catalog/issues/101'
+issues: ['https://github.com/jfusco/module-catalog/issues/101']
 ---
 
 # Search for the editing responsibility
