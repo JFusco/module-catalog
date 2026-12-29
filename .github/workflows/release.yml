@@ -103,6 +103,14 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24.14.0"
+      - name: Run non-analyzer tests at the Node floor
+        run: |
+          tests=(test/*.test.mjs)
+          floor=()
+          for file in "${tests[@]}"; do
+            if [[ "$file" != test/release-classification.test.mjs ]]; then floor+=("$file"); fi
+          done
+          node --test "${floor[@]}"
 
       - name: Pack and clean-install tarball
         run: node scripts/verify-packed-consumer.mjs

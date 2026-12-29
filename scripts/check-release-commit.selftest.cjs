@@ -32,6 +32,13 @@ assert.match(
   /conventional type/,
 );
 
+for (const indent of ['', ' ', '\t']) {
+  const subject = 'fix(api): revise format';
+  const body = `Combined changes\n\n${indent}BREAKING CHANGE: old format removed`;
+  assert.match(validateReleaseCommit({ subject, body })[0], /must not carry a BREAKING CHANGE body/);
+  assert.deepEqual(validateReleaseCommit({ subject, body: 'Explains BREAKING CHANGE: notation.' }), []);
+}
+
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'module-catalog-release-preflight-'));
 try {
   const git = (...args) => execFileSync('git', args, { cwd: root, stdio: 'ignore' });
