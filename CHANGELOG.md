@@ -1,3 +1,25 @@
+# Release 2.1.1
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 1 fix, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- **search:** require clearer purpose evidence (`0cfc4d7`)
+
+## Other changes
+
+- None.
+
 # Release 2.1.0
 
 ## Summary
