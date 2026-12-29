@@ -195,6 +195,91 @@ test('insufficient evidence returns nothing even for incidental word overlap', (
   }
 });
 
+test('audience links and topic words do not establish an editing purpose', () => {
+  const facultyLink = 'Add a link for faculty to browse academic programs';
+  const jobSearch = 'Search faculty jobs by department';
+  const jobSearchForFaculty = 'Search jobs for faculty by department';
+  const jobsByDepartmentForFaculty = 'Search jobs by department for faculty';
+  const openingsForFaculty = 'Browse openings by department for faculty';
+  const jobsByLocation = 'Search jobs by location for faculty';
+  const publicationsByYear = 'Browse publications by year for faculty';
+  const publicationsForFaculty = 'Browse publications for our faculty';
+  const facultyPublications = ['Browse publications by our faculty', 'Browse faculty and student publications'];
+  for (const [family, weak, supported] of [
+    ['Related programs',
+      [
+        'Explore programs', 'Explore degrees and programs', 'I would like to explore programs by location',
+        'Also explore courses', 'I would like this program updated', 'I would also like this program updated',
+        'Show the number of likes on this program', 'Show how many students in this program like it',
+        'Show how many students in this course like it', 'Show how many students in this academic program like it',
+      ],
+      [
+        'Show similar degrees', 'Let prospective students explore programs like this degree',
+        'Suggest alternative courses', 'Programs you may also be interested in',
+        'Students also viewed these degrees', 'You may also like these programs',
+        'Show programs like this degree', 'Explore programs like the one you selected',
+        'Show courses like this one', 'Programs that may also interest you', 'Students also applied to these degrees',
+        'Students also view these degrees', 'Programs you would also like', 'Show programs students would also like',
+        'Students who viewed this program also view these degrees',
+        'Students who viewed this program also explore these degrees',
+        'Students who viewed this program also browse these degrees',
+      ]],
+    ['Breadcrumbs',
+      [
+        'Current students and parents', 'Home Parents', 'Current students Parent resources',
+        'Link to parent resources from the home page',
+      ],
+      [
+        'Show the parent page above the current page', 'Show the hierarchy of this page',
+        'Show the parent of the current page', 'Link back to the parent of the current page',
+        'Link to the parent page from the current page', 'Link each level to its parent',
+        'Show the current page and its parent', "Link back to the current page's parent",
+        'Show the current page and its parent in the header',
+      ]],
+    ['Faculty row',
+      ['Faculty and staff Academic ceremonies', 'Faculty & Staff Academic programs', 'Academic faculty', 'Promote a workshop that teaches budgeting', facultyLink],
+      [
+        'Faculty teaching this course', 'Show the instructors for the degree', 'Faculty and staff teaching the course',
+        'Show the faculty and staff who teach this seminar', 'Show faculty and staff teaching this workshop',
+        'Show the faculty and staff for this program', 'Show the faculty and staff who are teaching this seminar',
+        'Show the faculty and staff for this academic program', 'Show the faculty and staff assigned to this program',
+        'Show the faculty and staff who are assigned to this program',
+        'Show this program’s faculty and staff with names and headshots',
+      ]],
+    ['People listing',
+      [
+        'Popular searches Faculty staff programs', 'Staff searches', 'Staff offices', 'Popular search Staff',
+        'Filter programs by faculty', 'Browse faculty publications', 'Search faculty research by topic', jobSearch, facultyLink,
+        ...facultyPublications, jobSearchForFaculty, jobsByDepartmentForFaculty, publicationsForFaculty,
+        jobsByLocation, publicationsByYear, 'List best practices for our team',
+        openingsForFaculty, 'Add a link to browse resources for faculty',
+        'Add a link to browse resources for faculty and staff',
+      ],
+      [
+        'Find faculty by department', 'Browse faculty profiles', 'Faculty and staff directory', 'Search staff by name',
+        'A visitor searches staff by name', 'A visitor searches for people by name',
+        'List staff by practice', 'List staff by specialty',
+        'Search for faculty by department', 'Search for faculty and staff by name', 'Find profiles for faculty', 'Look up staff by office', 'Look up staff by specialty',
+        'Show staff by practice', 'Show staff by specialty',
+        'Show all staff by specialty', 'Look up all staff by office', 'Show staff grouped by specialty',
+        'Look up staff in the London office', 'Group staff by specialty', 'Group staff by office', 'Group staff by practice',
+      ]],
+    ['Job listing', [], [jobSearch, jobSearchForFaculty, jobsByDepartmentForFaculty, jobsByLocation, openingsForFaculty]],
+    ['Publication listing', [], [...facultyPublications, publicationsForFaculty, publicationsByYear]],
+  ]) {
+    const suggests = query => check(query, { limit: 20 }).results.some(r => r.explanation.term === family);
+    for (const query of weak) assert.equal(suggests(query), false, query);
+    for (const query of supported) assert.equal(suggests(query), true, query);
+  }
+  for (const [family, queries] of [
+    ['Job listing', [jobsByDepartmentForFaculty, jobsByLocation, openingsForFaculty]],
+    ['Publication listing', [publicationsForFaculty, publicationsByYear]],
+    ['Breadcrumbs', ['Link the current page to its parent and grandparent', 'Show the current page and its parent as links', "Link to the current page's parent and grandparent"]],
+  ]) {
+    for (const query of queries) assert.equal(check(query, { limit: 1 }).results[0]?.explanation.term, family, query);
+  }
+});
+
 test('limits never turn competing jobs into a single unqualified suggestion', () => {
   const query = 'A menu with dropdown links and a list of nearby stores by postcode';
   const all = check(query);
