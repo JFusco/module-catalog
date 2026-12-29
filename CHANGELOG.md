@@ -1,3 +1,25 @@
+# Release 2.1.0
+
+## Summary
+
+This release contains 0 breaking changes, 1 feature, 0 fixes, and 0 other changes.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- **agent:** search by editing purpose (`ee129fd`)
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- None.
+
 # Release 2.0.0
 
 ## Summary
