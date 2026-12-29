@@ -30,3 +30,15 @@ test('a skip marker anywhere suppresses even a preflight-valid breaking change',
   assert.equal(await classify('feat(catalog)!: add four family checks', 'Earlier docs [skip release]'), null);
   assert.equal(await classify('docs(agent): describe checks [skip release]', ''), null);
 });
+
+test('only a breaking footer in column one raises a fix to major', async () => {
+  // Exercise the parser directly. Release preflight separately rejects breaking bodies.
+  for (const [indent, expected] of [['', 'major'], [' ', 'patch']]) {
+    const message = `fix(api): change format\n\n${indent}BREAKING CHANGE: prior format removed`;
+    const release = await analyzeCommits(options, {
+      cwd: process.cwd(), env: {}, logger: { log() {} },
+      commits: [{ message, hash: 'a'.repeat(40) }],
+    });
+    assert.equal(release, expected, JSON.stringify(message));
+  }
+});
