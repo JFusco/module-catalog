@@ -132,7 +132,7 @@ try {
   }
   assert.deepEqual(runCli(baseline, ['--help']), { status: 0, stdout: usage, stderr: '' });
   assert.deepEqual(runCli(candidate, ['--help']),
-    { status: 0, stdout: 'module-catalog lookup <term> | explain <term> | validate\n', stderr: '' });
+    { status: 0, stdout: 'module-catalog lookup <term> | explain <term> | search <description> [--role ROLE] [--limit N] | validate\n', stderr: '' });
   assert.deepEqual(runCli(baseline, ['validate']), valid);
   assert.deepEqual(runCli(candidate, ['validate']), valid);
 

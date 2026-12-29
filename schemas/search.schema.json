@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/JFusco/module-catalog/schemas/search/v1",
+  "title": "Advisory module search v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["responseVersion", "packageVersion", "catalogSha256", "query", "advisory", "status", "question", "results"],
+  "properties": {
+    "responseVersion": { "const": 1 },
+    "packageVersion": { "$ref": "#/$defs/text" },
+    "catalogSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "query": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "advisory": { "const": true },
+    "status": { "enum": ["exact", "candidates", "needs-context", "no-match"] },
+    "question": { "type": ["string", "null"], "minLength": 1 },
+    "results": { "type": "array", "maxItems": 20, "items": { "$ref": "#/$defs/result" } }
+  },
+  "if": { "properties": { "status": { "const": "no-match" } } },
+  "then": { "properties": { "results": { "type": "array", "maxItems": 0 }, "question": { "$ref": "#/$defs/text" } } },
+  "else": { "properties": { "results": { "type": "array", "minItems": 1 } } },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "member": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "term", "role", "purpose", "parts"],
+      "properties": {
+        "id": { "$ref": "#/$defs/text" },
+        "term": { "$ref": "#/$defs/text" },
+        "role": { "const": "module" },
+        "purpose": { "$ref": "#/$defs/text" },
+        "parts": { "$ref": "#/$defs/text" }
+      }
+    },
+    "result": {
+      "type": "object", "additionalProperties": false,
+      "required": ["explanation", "matches", "matchedFields", "members"],
+      "properties": {
+        "explanation": { "$ref": "https://github.com/JFusco/module-catalog/schemas/explain/v1" },
+        "matches": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
+        "matchedFields": { "type": "array", "uniqueItems": true, "items": { "enum": ["term", "family", "purpose", "parts", "variants", "discovery"] } },
+        "members": { "type": "array", "items": { "$ref": "#/$defs/member" } }
+      }
+    }
+  }
+}

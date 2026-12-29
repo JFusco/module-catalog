@@ -18,3 +18,14 @@ result.support;
 explain(42);
 // @ts-expect-error A successful operation is not a reason.
 const invalid: Reason = 'approved';
+
+import { search, type SearchResponse } from 'module-catalog/agent';
+const suggestions: SearchResponse = search('show an inline PDF', { limit: 2, role: 'module' });
+const advisory: true = suggestions.advisory;
+const original: Explanation = suggestions.results[0].explanation;
+// @ts-expect-error No owner selection is implied.
+suggestions.owner;
+// @ts-expect-error Only actual vocabulary roles are accepted.
+search('examples', { role: 'owner' });
+// @ts-expect-error The limit is numeric.
+search('examples', { limit: '2' });
