@@ -12,6 +12,20 @@ Validate claims against the cited primary authority. Distinguish normative
 requirements, APG guidance and project policy. Update the relevant wiki
 topic, journal and plan record.
 
+## Code and folder structure
+
+Keep module records in `catalog/modules.json` and their schemas in
+`schemas/`. Keep command entry points in `bin/`, lookup and consumer
+behavior in `lib/`, tooling in `scripts/` and tests in `test/`.
+
+Keep files focused on one responsibility. Follow the surrounding folder
+layout and naming conventions. Split independent behavior into its own file
+and test it at the boundary it changes.
+
+### Project workflows
+
+[Verification](#development-and-verification) · [Git delivery](#git-delivery-flow) · [Graphify](#graphify-repository-workflow) · [Context wiki](#context-wiki)
+
 ## Development and verification
 
 Use Node 24.14+ and the pnpm version pinned in `package.json`. Run
