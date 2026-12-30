@@ -1,3 +1,25 @@
+# Release 2.1.2
+
+## Summary
+
+This release contains 0 breaking changes, 0 features, 0 fixes, and 1 other change.
+
+## Breaking changes
+
+- None.
+
+## Features
+
+- None.
+
+## Fixes
+
+- None.
+
+## Other changes
+
+- **agents:** clarify folder structure and project workflows (`35bdf4b`)
+
 # Release 2.1.1
 
 ## Summary
