@@ -9,18 +9,42 @@ field and SDK rendering contracts. Keep client artifacts, native IDs and
 deployment receipts in private project storage.
 
 Validate claims against the cited primary authority. Distinguish normative
-requirements, APG guidance and project policy. Update the relevant wiki
-topic, journal and plan record.
+requirements, APG guidance and project policy. Update
+the relevant wiki topic, journal and plan record.
 
 ## Code and folder structure
 
-Keep module records in `catalog/modules.json` and their schemas in
-`schemas/`. Keep command entry points in `bin/`, lookup and consumer
-behavior in `lib/`, tooling in `scripts/` and tests in `test/`.
+Read this root agreement for the whole lookup path, including tests and
+packed consumers. When The Office supplies a revision, read this file with
+`git show <revision>:AGENTS.md` and stop if it is unavailable. Otherwise
+use the current checkout. Review proposed rules against the base agreement
+when no revision is supplied.
 
-Keep files focused on one responsibility. Follow the surrounding folder
-layout and naming conventions. Split independent behavior into its own file
-and test it at the boundary it changes.
+Trace the existing path before editing. Keep decisions with the functionality
+they govern. Extract independently changing behavior and keep a cohesive
+operation together regardless of length.
+
+- `catalog/modules.json` owns names, families and alias conditions. Keep
+  record and response contracts in `schemas/`.
+- `lib/index.mjs` owns normalization and exact lookup. `lib/search.mjs`
+  owns advisory discovery with `lib/discovery.json`. A ranking cannot turn
+  a conditional alias into an exact match.
+- `lib/agent.mjs` presents explanations and exposes discovery to agents.
+  Keep `bin/` focused on argument handling and output. Extend the owner
+  when the CLI and library need the same decision.
+- Trace a change through `test/` and the installed consumer in
+  `scripts/packed/agent-consumer.mjs`. For example, S-Curve needs context
+  to distinguish one band from an authored sequence. Check that lookup,
+  explanation and search preserve that distinction. Run
+  `node --test test/search.test.mjs test/agent.test.mjs` and `pnpm test:packed`.
+
+## Code Review Rules
+
+Flag duplicate matching logic, dropped conditions, changed public exports
+or response shapes without compatibility evidence, and weakened release
+checks. Name the consumer and smallest correction. Test a positive result
+and an ambiguous or missing input. Preserve package contents, declarations,
+CLI behavior and schema compatibility unless explicitly changing them.
 
 ### Project workflows
 

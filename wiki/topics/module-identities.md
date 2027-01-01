@@ -69,3 +69,9 @@ Use [purpose search](../../README.md#search-by-editing-purpose) when a descripti
 Describe one section at a time. “Explore programs” is a destination label. “Show programs like this degree” describes a relationship. Keep audience links, popular searches and unrelated buttons out of the description. A page trail needs hierarchy evidence. A teaching assignment and a searchable staff directory are different editing jobs.
 
 For a known name, inspect its original explanation. When working from a description, compare the grouped definitions and explain the proposed term. Check the complete catalog once if the result is missing or unclear. Ask what the section controls before resolving uncertainty. Discovery vocabulary is outside the catalog digest and confers no ownership, rendering support or approval.
+
+## Keep conditional aliases consistent across consumers
+
+One [root agreement](../../AGENTS.md) covers the lookup path. The catalog owns the alias condition. Exact lookup and agent explanations keep S-Curve unresolved until the author distinguishes a single band from a sequence. Advisory search asks for context. The [packed consumer](../../scripts/packed/agent-consumer.mjs) checks that the condition survives all three paths without imposing a search rank.
+
+[Decision and evidence](../journal/2027-01-01-lookup-ownership.md)

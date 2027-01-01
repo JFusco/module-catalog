@@ -66,6 +66,19 @@ for (const query of ['Find the nearest branch by postal code', 'Order pizza onli
   assert.equal(result.stderr, '');
 }
 assert.equal(search('Order pizza online').status, 'no-match');
+// A name shared by a definition and a conditional alias still needs the author's intent.
+const term = 'S-Curve';
+const exact = lookup(term);
+assert.deepEqual(exact.families, []);
+assert.equal(exact.aliases[0].mode, 'conditional');
+assert.ok(exact.aliases[0].condition);
+const explanation = explain(term);
+assert.deepEqual(explanation.families, []);
+assert.deepEqual(explanation.aliases, exact.aliases);
+const advisory = search(term);
+assert.equal(advisory.status, 'needs-context');
+assert.deepEqual(advisory.results.find(row => row.explanation.term === term)?.explanation, explanation);
+
 const found = search('Find a nearby store');
 assert.equal(found.results[0].explanation.term, 'Location finder');
 assert.equal(found.packageVersion, require('module-catalog/package.json').version);
