@@ -1,6 +1,8 @@
 ---
 topics: [module-identities]
 plans: [2027-01-01-keep-conditional-aliases-consistent-across-consumers-87833c1959.md]
+issue: 'https://github.com/jfusco/module-catalog/issues/126'
+issues: ['https://github.com/jfusco/module-catalog/issues/126']
 ---
 
 # Keep conditional aliases consistent across consumers
