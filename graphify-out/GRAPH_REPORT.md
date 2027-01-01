@@ -1,26 +1,26 @@
-# Graph Report - module-catalog  (2026-12-29)
+# Graph Report - module-catalog  (2027-01-01)
 
 ## Corpus Check
-- 52 files · ~24,482 words
+- 52 files · ~24,531 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 458 nodes · 1065 edges · 15 communities
+- 461 nodes · 1068 edges · 15 communities
 - Extraction: 85% EXTRACTED · 15% INFERRED · 0% AMBIGUOUS · INFERRED: 163 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0cfc4d76`
+- Built from commit: `976e1c39`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - contract-v1.mjs
 - Wiki Graph Builder
-- common.cjs
+- plans.cjs
 - search.mjs
 - Plan Candidate Auditing
-- plans.cjs
+- archive-plan.cjs
 - audit-plan-candidates.cjs
 - reconcile-merges.cjs
 - routing.cjs
@@ -68,33 +68,33 @@ Nodes (33): run(), missing(), commit, source, admit(), checkRange(), confirm(), 
 Cohesion: 0.06
 Nodes (31): changedPaths(), { execFileSync }, files, isMapInput(), mapOnly(), { execFileSync }, git(), publish() (+23 more)
 
-### Community 2 - "common.cjs"
-Cohesion: 0.09
-Nodes (53): fs, main(), parse(), path, archive(), cell(), ensureIndex(), fromArgs() (+45 more)
+### Community 2 - "plans.cjs"
+Cohesion: 0.08
+Nodes (54): fs, main(), path, fs, main(), parse(), path, crypto (+46 more)
 
 ### Community 3 - "search.mjs"
-Cohesion: 0.07
-Nodes (35): [command, ...args], bytes, describeAlias(), describeFamily(), explain(), provenance, reasonsFor(), search() (+27 more)
+Cohesion: 0.06
+Nodes (38): [command, ...args], bytes, describeAlias(), describeFamily(), explain(), provenance, reasonsFor(), search() (+30 more)
 
 ### Community 4 - "Plan Candidate Auditing"
 Cohesion: 0.11
-Nodes (41): fieldSpan(), keyPattern(), list(), parseListLiteral(), quote(), render(), scalar(), splitFrontmatter() (+33 more)
+Nodes (40): slugify(), fieldSpan(), keyPattern(), list(), parseListLiteral(), scalar(), splitFrontmatter(), advanceFence() (+32 more)
 
-### Community 5 - "plans.cjs"
-Cohesion: 0.16
-Nodes (21): remoteSlug(), substantive(), association(), auditedDigests(), candidate(), cleanCursor(), collapseByTitle(), discover() (+13 more)
+### Community 5 - "archive-plan.cjs"
+Cohesion: 0.11
+Nodes (34): fs, main(), parse(), path, archive(), cell(), ensureIndex(), fromArgs() (+26 more)
 
 ### Community 6 - "audit-plan-candidates.cjs"
-Cohesion: 0.10
-Nodes (43): audit(), branchIssueNumbers(), classify(), distinctiveTitleWords(), { execFileSync }, extractPaths(), findPrForMergeSubject(), fmtCommit() (+35 more)
+Cohesion: 0.14
+Nodes (31): audit(), branchIssueNumbers(), classify(), distinctiveTitleWords(), { execFileSync }, extractPaths(), findPrForMergeSubject(), fmtCommit() (+23 more)
 
 ### Community 7 - "reconcile-merges.cjs"
-Cohesion: 0.12
-Nodes (24): { execFileSync }, mergeGh(), repositoryRead(), bot(), eligible(), gate(), journal(), mergeWikiSync() (+16 more)
+Cohesion: 0.11
+Nodes (25): remoteSlug(), { execFileSync }, mergeGh(), repositoryRead(), bot(), eligible(), gate(), journal() (+17 more)
 
 ### Community 8 - "routing.cjs"
-Cohesion: 0.15
-Nodes (24): adjacency(), edgeCost(), edgeKey(), edgeType(), EVIDENCE_TYPE_PRIORITY, formatBytes(), formatGithubRef(), formatRoute() (+16 more)
+Cohesion: 0.17
+Nodes (22): adjacency(), edgeCost(), edgeKey(), edgeType(), EVIDENCE_TYPE_PRIORITY, formatGithubRef(), fs, githubRefText() (+14 more)
 
 ### Community 9 - "Merge Reconciliation and Packaging"
 Cohesion: 0.17
@@ -123,17 +123,17 @@ Nodes (9): Alias, Check, Definition, Explanation, Provenance, Reason, Role, Sear
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `referencesRetiredConnections()` connect `common.cjs` to `retired-links.cjs`?**
+- **Why does `referencesRetiredConnections()` connect `plans.cjs` to `retired-links.cjs`?**
   _High betweenness centrality (0.046) - this node is a cross-community bridge._
 - **Should `contract-v1.mjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.07467532467532467 - nodes in this community are weakly interconnected._
-- **Why does `repoRoot()` connect `common.cjs` to `Plan Candidate Auditing`, `plans.cjs`, `audit-plan-candidates.cjs`, `reconcile-merges.cjs`?**
+  _Cohesion score 0.07393483709273183 - nodes in this community are weakly interconnected._
+- **Why does `repoRoot()` connect `plans.cjs` to `Plan Candidate Auditing`, `archive-plan.cjs`, `audit-plan-candidates.cjs`, `reconcile-merges.cjs`?**
   _High betweenness centrality (0.028) - this node is a cross-community bridge._
 - **Should `Wiki Graph Builder` be split into smaller, more focused modules?**
   _Cohesion score 0.06448979591836734 - nodes in this community are weakly interconnected._
-- **Should `common.cjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.08579234972677596 - nodes in this community are weakly interconnected._
+- **Should `plans.cjs` be split into smaller, more focused modules?**
+  _Cohesion score 0.07773664727657324 - nodes in this community are weakly interconnected._
 - **Should `search.mjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.06599326599326599 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06110102843315184 - nodes in this community are weakly interconnected._
 - **Should `Plan Candidate Auditing` be split into smaller, more focused modules?**
-  _Cohesion score 0.1072463768115942 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
